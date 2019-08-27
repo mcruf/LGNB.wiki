@@ -207,4 +207,4 @@ datatot$YearQuarter <- factor(paste(datatot$Year, datatot$Quarter), levels=timeL
 
 **OBS.: If you want to apply your model on a time resolution other than Year-Quarter (as here), you will need to adjust the script accordingly (as for example the above shown lines).** 
 
-So, let's move on to [Section 4](https://github.com/mcr89/ComSur_model/wiki/model.R-:-section-4).
+So, let's move on to [Section 4](https://github.com/mcr89/LGNB/wiki/model.R-:-section-4).
