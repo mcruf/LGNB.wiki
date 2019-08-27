@@ -1,0 +1,39 @@
+### Section 4: Building the spatial grid
+
+As we are dealing with spatio-temporal models, setting-up a spatial grid is of utmost importance to estimate and predict abundances across the considered study area and time frame. For computational reasons, the grid aims to approximate a continuous field by discretizing it into smaller units. The smaller the spatial unit (i.e., higher spatial resolution of the grid), the more computationally intensive will be the final calculations. Hence, the grid size is very much dependent on your research objectives, and extra care should be devoted when building the grid. 
+
+Before building the grid, one needs to define a temporary data frame with the mean geolocations of each sampling station.
+Here it is **VERY IMPORTANT** to keep the same spatial grid for both data sets (even when using only one). To do so, we recommend taking one data type (e.g., commercial) and keep it fixed in the script, as in our case study:
+ 
+
+````
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 4) Building grid for the study area
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# 4.1) Creating a data frame with mean values of long and lat
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+comFULL$lon_mean <- rowMeans(comFULL[,c("lonStart", "lonEnd")])
+comFULL$lat_mean <- rowMeans(comFULL[,c("latStart", "latEnd")])
+
+df <- data.frame(lon=comFULL$lon_mean, lat=comFULL$lat_mean)
+
+````
+
+Note that in our case study we used the complete commercial dataset (*comFULL*; recap from [Section 2](https://github.com/mcr89/LGNB/wiki/model.R-:-section-2)), as it contained the highest amount of data, and therefore refining more the grid.
+
+From the temporary data frame, it then follows:
+
+````
+
+# 4.2) Building the grid
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+grid <- gridConstruct2(df,km=5,scale=1.2)
+gr <- gridFilter(grid,df,icesSquare = T,connected=T)
+# plot(gr)
+
+````
+
+
+
