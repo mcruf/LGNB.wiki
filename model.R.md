@@ -12,7 +12,7 @@ Hence, to keep track of all the processes in a logical and concise manner, the s
 
 Note that this script assumes that your entry data are already cleaned; so conventional data cleaning & handling procedures were omitted from the present tutorial. 
 
-Let´s move to the [first section](https://github.com/mcr89/ComSur_model/wiki/model.R-:-section-1)
+Let´s move to the [first section](https://github.com/mcr89/LGNB/wiki/model.R-:-section-1)
 
 
 
