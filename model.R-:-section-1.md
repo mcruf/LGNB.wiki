@@ -111,7 +111,7 @@ stopifnot(INCLUDE %in% c("commercial", "survey", "both"))
 > Seems like a lot of information for a start, but you can play a bit around those input values with your own data and see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you have more than one stock or only one, if have only survey or commercial data, etc.) 
 
 
-Now let's go to [Section 2](https://github.com/mcr89/ComSur_model/wiki/model.R-:-section-2)
+Now let's go to [Section 2](https://github.com/mcr89/LGNB/wiki/model.R-:-section-2)
 
 
 
