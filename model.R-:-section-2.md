@@ -3,7 +3,7 @@
 This section is fairly short; it's basically about importing the datasets and loading the R packages that will be used along the script. We start by loading all R packages and helper functions.
 
 
-````
+````R
 # 2.1) Load helper functions and R libraries
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 source("utilities.R")
@@ -24,7 +24,7 @@ The script starts by sourcing a bunch of helper functions summarized in the *uti
 We then load the commercial and survey data.
 
 
-````
+````R
 # 2.2.1) Load commercial fisheries data (fishery-depedent)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 comFULL <- readRDS("commercial.rds")
