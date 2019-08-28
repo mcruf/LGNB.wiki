@@ -17,7 +17,7 @@ mLoad(raster,rgeos,maptools,maps,data.table,dplyr,TMB,sp,
 The script starts by sourcing a bunch of helper functions summarized in the *utilities.R* script, including the *mload* function that allows to load multiple packages at the same time; thus saving some code lines.
 
 ***
->**NOTE: It is important to install the *gridConstruct* package beforehand, as it will be used in [section 4: Grid building] (include website address)**
+>**NOTE: It is important to install the *gridConstruct* package beforehand, as it will be used in [section 4: Grid building](https://github.com/mcr89/LGNB/wiki/model.R-:-section-4)**
 ***
 
 
