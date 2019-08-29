@@ -109,6 +109,10 @@ If you look for the haul ID *c*_7644* (which corresponds to the second row index
 
 ````
 ***
+**Important:** 
+
+**When survey data are considered, no haul discretization is conducted as they are basically just a single point in space. However, to keep consistency through the whole script, this section should be still run even when only survey data are used. To trick this, back in [section 3](https://github.com/mcr89/LGNB/wiki/model.R-:-section-3) we copy-pasted the haul's long/lat to the lonEnd/latEnd columns.**  
+***
 
 Now that we have informed the grid ID to the discretized hauls, it is time to define the support area that will be used to correct for the preferential sampling nature of the commercial data. 
 
