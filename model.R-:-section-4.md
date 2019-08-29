@@ -70,3 +70,6 @@ Here you can compare the standard and filtered grid
 ***
 
 **Obs.: Bear in mind that the gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
+
+
+Let's go to **[Section 5](https://github.com/mcr89/LGNB/wiki/model.R-:-section-5)**.
