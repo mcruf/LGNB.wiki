@@ -27,7 +27,7 @@ Here it is **VERY IMPORTANT** to keep the same spatial grid for both data sets (
 comFULL$lon_mean <- rowMeans(comFULL[,c("lonStart", "lonEnd")])
 comFULL$lat_mean <- rowMeans(comFULL[,c("latStart", "latEnd")])
 
-df <- data.frame(lon=comFULL$lon_mean, lat=comFULL$lat_mean)
+df <- data.frame(lon=comFULL$lon_mean, lat=comFULL$lat_mean) #temporary df
 
 ````
 
