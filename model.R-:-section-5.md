@@ -1,4 +1,4 @@
-**Section 5: Discretize commercial hauls**
+### **Section 5: Discretize commercial hauls**
 
 When dealing with commercial trawl fisheries, one can immediately perceive that the spatial extension of the sampling unit (trawled distance of the haul) is substantially different from those of the scientific survey data. An example is shown below, where blue and yellow colors relates to the commercial and survey hauls, respectively.
 
@@ -108,4 +108,6 @@ If you look for the haul ID *c*_7644* (which corresponds to the second row index
 [1] 6
 
 ````
+***
 
+Now that we have informed the grid ID to the discretized hauls, it is time to define the support area that will be used to correct for the preferential sampling nature of the commercial data. 
