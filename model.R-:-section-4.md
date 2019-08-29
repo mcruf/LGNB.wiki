@@ -48,3 +48,10 @@ gr <- gridFilter(grid,df,icesSquare = T,connected=T)
 To build the grid one could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
 shapefile of the study area, and thus refine even more the grid. It is therefore up to you which function to chose; Note, however, that if you use the the adapted gridConstruct function from above, you will need to update the function in the -*[utilities.R](https://github.com/mcr89/LGNB/tree/master/R)* script to accommodate your own shapefile.  
+
+***
+For more details on the gridConstruct's function arguments, refer to https://github.com/kaskr/gridConstruct/blob/master/gridConstruct/R/grid.R  
+***
+
+When running the girdConstruct/gridConstruct2 function, you will see that the spatial extension of your grid
+will go much beyond your study area. If 
