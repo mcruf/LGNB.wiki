@@ -62,4 +62,11 @@ To do this, the *gridFilter* function from the gridConstruct R-package can be us
 *gridFilter2* function as, once more, minor adaptations on the original function was done in order to improve the grid filtering. 
 
 
-**Obs.: Bear in mind, however, that this gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
+***
+Here you can compare the standard and filtered grid
+
+![spatialGrid](https://user-images.githubusercontent.com/31245558/63942535-3bccc680-ca6e-11e9-829d-f67f4c49f835.png)
+
+***
+
+**Obs.: Bear in mind that the gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
