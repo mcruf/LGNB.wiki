@@ -7,8 +7,11 @@ Hence, to keep track of all the processes in a logical and concise manner, the s
 * **Load data files & packages (section 2)**
 * **Binding data files (section 3)**
 * **Grid building (section 4)**
-* **Optimizing and minimizing (section 5)** 
-* **Model specification (section 6)**
+* **Discretize commercial hauls (section 5)**
+* **Defining the support areas (section 6)**
+* **TMB data (section 7)**
+* **Optimizing and minimizing (section 8)** 
+* **Model specification (section 9)**
 
 
 The following tutorial is built upon the data sources that were used on the paper *[Bridging the gap between commercial fisheries and scientific survey data to model the spatio-temporal dynamics of harvested marine species](https://www.google.com)* 
