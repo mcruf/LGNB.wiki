@@ -1,6 +1,6 @@
 ### Section 4: Building the spatial grid
 
-As we are dealing with spatio-temporal models, setting-up a spatial grid is of utmost importance to estimate and predict abundances across the considered study area and time frame. For computational reasons, the grid aims to approximate a continuous field by discretizing it into smaller units. The smaller the spatial unit (i.e., higher spatial resolution of the grid), the more computationally intensive will be the final calculations. Hence, the grid size is very much dependent on your research objectives, and extra care should be devoted when building the grid. 
+As we are dealing with spatio-temporal models, setting-up a spatial grid is of utmost importance to estimate and predict abundances across the considered study area and time frame. For computational reasons, the grid approximates the continuous spatial field through its discretization  into smaller units (the so-called grid cells). The smaller the spatial unit (i.e., higher spatial resolution of the grid), the more computationally intensive will be the final calculations. Hence, the grid size is very much dependent on your research objectives, and extra care should be devoted when building the grid. 
 
 
 Make sure to install the *gridConstruct* package, in case you have not done this already back in section 2. 
@@ -40,18 +40,26 @@ From the temporary data frame, it then follows:
 # 4.2) Building the grid
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 grid <- gridConstruct2(df,km=5,scale=1.2)
-gr <- gridFilter(grid,df,icesSquare = T,connected=T)
+gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 # plot(gr)
 
 ````
 
 To build the grid one could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
-shapefile of the study area, and thus refine even more the grid. It is therefore up to you which function to chose; Note, however, that if you use the the adapted gridConstruct function from above, you will need to update the function in the -*[utilities.R](https://github.com/mcr89/LGNB/tree/master/R)* script to accommodate your own shapefile.  
+shapefile of the study area, and thus refine even more the grid. 
+
+It is therefore up to you which function to chose; Note, however, that if you use the the adapted gridConstruct function from above, you will need to update the function in the -*[utilities.R](https://github.com/mcr89/LGNB/tree/master/R)* script to accommodate your own shapefile.  
 
 ***
 For more details on the gridConstruct's function arguments, refer to https://github.com/kaskr/gridConstruct/blob/master/gridConstruct/R/grid.R  
 ***
 
-When running the girdConstruct/gridConstruct2 function, you will see that the spatial extension of your grid
-will go much beyond your study area. If 
+When running the girdConstruct/gridConstruct2 function, you will see that the spatial extension of the grid
+will likely go much beyond the study area (as in the example above). This can sometimes slower the model running time and since some of the areas are not needed at all, you can opt to filter out those areas.
+
+To do this, the *gridFilter* function from the gridConstruct R-package can be used. In the example herein, we call the 
+*gridFilter2* function as, once more, minor adaptations on the original function was done in order to improve the grid filtering. 
+
+
+**Obs.: Bear in mind, however, that this gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
