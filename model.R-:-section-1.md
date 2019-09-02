@@ -23,7 +23,9 @@ However, this section is highly recommended if you are going to run several mode
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 STOCK <- c("WBS","KAT")[1] 
 ````
-Here one specifies to which stock the data should be subsetted. In this example, the only option is either the Western Baltic Sea (WBS) or Kattegat (KAT) cod stocks, where WBS stock is set as default. If more stocks are present, one should add them in the vector.
+Here you can specify to which stock the data should be subsetted. In this example, the only option is either the Western Baltic Sea (WBS) or Kattegat (KAT) cod stocks, where WBS stock is set as default. 
+
+If more stocks are present, you need to add them in the vector!
 
 
 ````R
@@ -38,7 +40,7 @@ In this step you specify a vector for all your data entries that you want to tes
 ``````R
 RESPONSE <- c("SizeGroup","AgeGroup","Cohort")[2]
 ``````
-Choose whether the model should be applied on a Cohort-basis (when Numbers-at-age is used), or separately for each Size or Age group. If the total number of individuals per Size or Age is used, one can add an additional character in the vector (e.g., Ntot) and adapt the script accordingly. Here the default is set to *AgeGroup*.
+Choose whether the model should be applied on a Cohort-basis (when Numbers-at-age is used), or separately for each Size or Age group. If the total number of individuals per Size or Age is used, you can add an additional character in the vector (e.g., Ntot) and adapt the script accordingly. Here the default is set to *AgeGroup*.
 
 ``````R
 ALPHA <- c("No","Single","Multi")[3]
@@ -104,7 +106,7 @@ stopifnot(INCLUDE %in% c("commercial", "survey", "both"))
 
 
 
-> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you have more than one stock or only one, if have only survey or commercial data, etc.) 
+> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you only one stock, if you have only survey or commercial data, etc.) 
 
 
 Now let's go to [Section 2](https://github.com/mcr89/LGNB/wiki/model.R-:-section-2)
