@@ -1,17 +1,16 @@
 ### **Section 5: Discretize commercial hauls**
 
-When dealing with commercial trawl fisheries, one can immediately perceive that the spatial extension of the sampling unit (trawled distance of the haul) is substantially different from those of the scientific survey data. An example is shown below, where blue and yellow colors relates to the commercial and survey hauls, respectively.
+When dealing with commercial trawl fisheries, one can immediately perceive that the spatial extension of the sampling unit (trawled distance of the haul) is substantially different from those of the scientific survey data.
 
-![Trawled_distance](https://user-images.githubusercontent.com/31245558/63944362-ab908080-ca71-11e9-8fee-fc47cf358831.png)
-
-Such a difference should be considered in the modelling procedure, as we do not actually know where the bulk of the catch occurred when dealing with commercial hauls. To do so, we need to discretize the haul along the grid that was created in the previous section and associate it to the respective grid ID.
-
-Here is how you can approach this:
+An example is shown below, where blue and yellow colors relates to the commercial and survey hauls, respectively.
 
 ***
+![Trawled_distance](https://user-images.githubusercontent.com/31245558/63944362-ab908080-ca71-11e9-8fee-fc47cf358831.png)
+***
+Such a difference should be considered in the modelling procedure, as we do not actually know where the bulk of the catch occurred when dealing with commercial hauls. To do so, we need to discretize the haul along the grid that was created in the previous section and associate it to the respective grid ID.
 
-We first start by setting up a data frame that contains the information from the haul ID and it's start and end position.
-Then, we separately define two matrices, each informing the start and end positions of the haul, respectively.
+
+To do so, we first start by setting up a data frame that contains the information from the haul ID and it's start and end position. Then, we separately define two matrices, each informing the start and end positions of the haul, respectively.
 
 ````R
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -74,7 +73,7 @@ tmp2 <- tmp2[c("haulid","gf","rowID")]
 
 ````
 
-The returned data frame (tmp2) will be much larger as the original one, as now each row reflects now the amount of interpolated points for each haul with their associated grid ID. See:
+The returned data frame (tmp2) will be much larger as the original one, as now each row reflects the amount of interpolated points for each haul with their associated grid ID. See:
 
 ````
 > head(tmp2,10)
