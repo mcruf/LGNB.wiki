@@ -1,6 +1,6 @@
 ### Section 2: Load data files & packages
 
-This section is fairly short; it's basically about importing the datasets and loading the R packages that will be used along the script. We start by loading all R packages and helper functions.
+This section is fairly short; it is basically about importing the datasets and loading the R packages that will be used along the script. We start by loading all R packages and helper functions.
 
 
 ````R
@@ -55,13 +55,13 @@ survey[,c("Haul_ID","Month","Year","Quarter","Area","Data","TimeYear","Sediment"
 
 ````
 
-As you can see from the datasets, both comprises the period of 2005-2016. Moreover, both have columns related to numbers-at-age (Age_0-Age_8) and numbers-at-size (SG_1-SG_14), but you don't necessarily need to have those two together in the same data frame. 
+As you can see from the datasets, both comprises the period of 2005-2016. Moreover, both have columns related to numbers-at-age (Age_0-Age_8) and numbers-at-size (SG_1-SG_14), but you do not necessarily need to have those two together in the same data frame. 
 
 Also, some intrinsic differences between both datasets stands out when you look more closely. For example, the commercial data includes two columns that are not present in the survey, namely the vessel length in categories (VE_LENcat), and the Métiers. 
 
-If you have not cleaned and conducted a data exploration analysis (DEA), this is where you would do it. Note that this is a **MUST**, as you may have hauls on land, unrealistic catches, unrealistic haul durations, etc.
+If you have not cleaned and conducted a data exploration analysis (DEA), this is where you would do it! Note that this is a **MUST**, as you may have hauls on land, unrealistic catches, unrealistic haul durations, etc.
 
-In the data example used here, we already ensured that they were cleaned beforehand and also have some of their column names standardized.
+In the data example used here, we already ensured that they were cleaned beforehand and ensured that some of their column names are standardized between both datasets.
 
 
 Now that we have imported all our data files, it is time to move to **[section 3](https://github.com/mcr89/LGNB/wiki/model.R-:-section-3)**, where we will bind those files into a single dataset.
