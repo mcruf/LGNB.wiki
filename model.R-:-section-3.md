@@ -2,7 +2,7 @@
 
 In order to be able to use the LGNB model on a combined mode, i.e., applied on commercial and survey data simultaneously, it is of utmost importance to bind both datasets into a single data frame. 
 
-You could  skip this step if you were interested in applying the model solely on commercial or survey data; nevertheless, this would require major adaptations along the script and we therefore recommend following this section even if you are using only one data type.
+You could  skip this step if you were interested in applying the model solely on commercial or survey data; nevertheless, this would require major adaptations along the script and we therefore recommend following this section thoroughly even if you are using only one data type.
 
 ***
 > **Note**: The way the data will be combined depends on the response variable you have specified in section 1. 
