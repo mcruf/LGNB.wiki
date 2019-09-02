@@ -1,6 +1,10 @@
 ### Section 4: Building the spatial grid
 
-As we are dealing with spatio-temporal models, setting-up a spatial grid is of utmost importance to estimate and predict abundances across the considered study area and time frame. For computational reasons, the grid approximates the continuous spatial field through its discretization  into smaller units (the so-called grid cells). The smaller the spatial unit (i.e., higher spatial resolution of the grid), the more computationally intensive will be the final calculations. Hence, the grid size is very much dependent on your research objectives, and extra care should be devoted when building the grid. 
+As we are dealing with spatio-temporal models, setting-up a spatial grid is of utmost importance to estimate and predict abundances across the considered study area and time frame. 
+
+For computational reasons, the grid approximates the continuous spatial field through its discretization into smaller units (the so-called grid cells). The smaller the spatial unit (i.e., higher spatial resolution of the grid), the more computationally intensive will be the final calculations.
+
+Hence, the grid size is very much dependent on your research objectives, and extra care should be devoted when building the grid. 
 
 
 Make sure to install the *gridConstruct* package, in case you have not done this already back in section 2. 
@@ -10,7 +14,7 @@ devtools::install_github("kaskr/gridConstruct",subdir="gridConstruct") # To inst
 ````
 
 ***
-Before building the grid, one needs to define a temporary data frame with the mean geolocations of each sampling station.
+Before building the grid, you need to define a temporary data frame with the mean geolocations of each sampling station.
 Here it is **VERY IMPORTANT** to keep the same spatial grid for both data sets (even when using only one). To do so, we recommend taking one data type (e.g., commercial) and keep it fixed in the script, as in our case study:
  
 
@@ -45,7 +49,7 @@ gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 
 ````
 
-To build the grid one could directly call the *gridConstruct* function from the gridConstruct R-package. 
+To build the grid you could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
 shapefile of the study area, and thus refine even more the grid. 
 
