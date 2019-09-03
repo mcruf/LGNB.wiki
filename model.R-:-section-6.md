@@ -158,5 +158,7 @@ stopifnot(all(is.finite(rowid)))
 rowid <- factor(rowid)
 ```
 
-**The *rowid* object will be later used in the TMB data section, as this security measure was applied all the way to the C++ file; believe it or not, but this can spare you a couple of days working hard in chasing for any potential error in your code lines. 
+**The *rowid* object will be later used in the [TMB data section](https://github.com/mcr89/LGNB/wiki/model.R:-section-7), as this security measure was applied all the way to the C++ file; believe it or not, but this can spare you a couple of days working hard in chasing for any potential error in your code lines. 
 ***
+
+We are now ready to define the TMB data - let's move to the **[next section](https://github.com/mcr89/LGNB/wiki/model.R:-section-7)**
