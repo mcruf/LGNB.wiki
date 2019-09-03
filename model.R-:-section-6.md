@@ -84,6 +84,10 @@ SupportAreaMatrix[]  <- SupportAreaMatrix>0
 SupportAreaMatrix    <- ifelse(SupportAreaMatrix==0,FALSE,TRUE)
 ```
 
+As mentioned earlier, if you think that your fishery would be better described through multiple support areas,
+you only need to change your split factor. From our example, we have seen that the fishery changes along the different quarters, so we define a quarterly split factor as follows:
+
+```R
 # 6.2) For multiple support areas
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Similar approach as above, but the amount of support areas will
@@ -100,7 +104,6 @@ if(SUPPORT_AREA=="Several"){ # For multiple support areas
   SupportAreaMatrix2 <- ifelse(SupportAreaMatrix2==0,FALSE,TRUE)
 }
 ```
-
 
 
 
