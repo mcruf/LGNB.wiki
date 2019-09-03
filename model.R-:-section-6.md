@@ -23,34 +23,82 @@ Let's take a closer look on how this can be done:
 
 ***
 
+The very first step is to create a column that tells you how you want to set-up the support area, i.e., what is used
+to define the support area - we here call it as the **split_area** column.
+
+If you are setting only one support area for the whole time-series, the easiest way to do it is by taking the Data-identifier column (*datatot$Data*) which will immediately split your data in the same levels as your identifier column. In our example here, as we are looking at both commercial and survey data together and since we are also interested in computing the preferential sampling for the survey data, we include both datasets in our split factor as shown below: 
+
+
 ```R
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # 6) Defining the support areas 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# To be used later in association with the alpha-parameter
-
+# To be used later in association with the alpha-parameter.
 
 
 # 6.1) For single support area
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-# Here the haul positions of the aggregated time-series are taken to assigne
+# Here the haul positions of the aggregated time-series are considered to assigne
 # a unique support area for the whole time-series.
 # This is the MSA (model-single-alpha) case for the preferential sampling correction method.
 
 datatot$split_area <- ifelse(as.character(datatot$Data)=="commercial", "commercial", "survey") #Takes the haul positions of the aggregated time-series 
-
-#datatot$split_area <- ifelse(as.character(datatot$Data)=="commercial", YearQuarter, "survey") #Takes the haul positions of the disaggregated time-series to assigne onde support area per time resolution chosen
-#(monthly, quarterly, yearly,...). Here a Year-Quarter time resolution is tested. But this method is too much data-driven and therefore no broader conclusions can be dravn from the study.
-  
-
 datatot$split_area <- as.factor(datatot$split_area) #IMPORTANT - needs to be a factor!!
+# levels(datatot$split_area); levels(datatot$Data) #Check
+```
 
-kk <- tmp2; kk$split <- datatot$split_area[tmp2$rowID]
-SupportAreaMatrix    <- table(kk$gf, kk$split)
+The next step is to associate your identifier column to the discretized hauls (within the right row ID order), whose information are stored in the *tmp2* object. Based on your split factor, you then evaluate which hauls are associated to your spatial grid by simply taking the *table* R function as follows: 
+
+```R
+tmpOne <- tmp2; tmpOne$split <- datatot$split_area[tmp2$rowID]
+SupportAreaMatrix    <- table(tmpOne$gf, tmpOne$split)
+```
+We now have created a *SupportAreaMatrix*, which tells you the grid ID that had a haul associated to it (>0) and those who did not (0) - this is done separately for the commercial ans survey data, see:
+
+```R
+> SupportAreaMatrix[461:471,]
+     
+      commercial survey
+  461          7      0
+  462         12      7
+  463         14      1
+  464         24      0
+  465         23      0
+  466          5     12
+  467          6      1
+  468          5      0
+  469          5      0
+  470         10      0
+  471          7      0
+
+#This tells you, for example, that your grid ID 462 had a haul associated to it 12 times, 
+#whereas for the survey data this # happened for 7 hauls.
+```
+
+
+For the *support area*, however, we only need to know those grid ID's that had at least one haul associated to it; hence, we need to identify those rows and assign a TRUE/FALSE statement based on it's nature (TRUE=haul on grid ID; FALSE=no haul associated to any grid ID). See below:
+
+```R
 SupportAreaMatrix[]  <- SupportAreaMatrix>0
 SupportAreaMatrix    <- ifelse(SupportAreaMatrix==0,FALSE,TRUE)
+```
+
+# 6.2) For multiple support areas
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Similar approach as above, but the amount of support areas will
+# reflect the time-frame one is analyzing (note the difference between datatot$split_area and datatot$split_area2).
+# This is the MMA (model-multiple-alphas) case for the preferential sampling correction method.
+
+if(SUPPORT_AREA=="Several"){ # For multiple support areas
+  
+  datatot$split_area2 <- ifelse(as.character(datatot$Data)=="commercial", as.character(datatot$YearQuarter), "survey") #Takes the haul positions of the disaggregated time-series (e.g., monthly, quarterly,etc.)
+  datatot$split_area2 <- as.factor(datatot$split_area2)
+  tmpMulti <- tmp2; tmpMulti$split <- datatot$split_area2[tmp2$rowID]
+  SupportAreaMatrix2 <- table(tmpMulti$gf, tmpMulti$split)
+  SupportAreaMatrix2[] <- SupportAreaMatrix2>0
+  SupportAreaMatrix2 <- ifelse(SupportAreaMatrix2==0,FALSE,TRUE)
+}
 ```
 
 
