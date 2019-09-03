@@ -120,9 +120,43 @@ datatot$split_area2 <- ifelse(as.character(datatot$Data)=="commercial", as.chara
 Here it should be stressed that the above defined support areas are very data driven. Data driven in a sense that for a particular year-quarter only one fishery could represent the data (hence only a small fraction of the study area is defined as the support area), whereas in reality multiple fishery could occur for the same time-period and which would consequently cover a much larger spatial extent to be defined as support area.
 
 In order to not limit the interpretations of your results, you can opt for two different approaches:
-* **1)**Create buffer zones around the sampling stations of your time-dependent support areas; this would increase the spatial extent of your support area. Note, nevertheless, that to do so you would need to adapt the code lines to your own taste. Note also that in this case a sensitivity analysis could be done to evaluate the impact of the buffer zones on your support areas and, consequently, on your results.
+* 1)Create buffer zones around the sampling stations of your time-dependent support areas; this would increase the spatial extent of your support area. Note, nevertheless, that to do so you would need to adapt the code lines to your own taste. Note also that in this case a sensitivity analysis could be done to evaluate the impact of the buffer zones on your support areas and, consequently, on your results.
 
-* **2)**Take the information of the single support area (as defined in section 6.2 in the R-script), and copy-paste to the each individual support area. This might look like a very rough way of defining the individual support areas, but it still reflects where the bulk of the catches occurred within the time-series; thus, we are sure that the data-dependent support areas are all covered by this more general support area. Yet, is should be noted that this is **not** a good approach if you are aware of any fishery restriction that would consciously limit the fishing grounds to the fishermen (as, for example, fishing closure areas)
+* 2)Take the information of the single support area (as defined in section 6.2 in the R-script), and copy-paste to the each individual support area. This might look like a very rough way of defining the individual support areas, but it still reflects where the bulk of the catches occurred within the time-series; thus, we are sure that the data-dependent support areas are all covered by this more general support area. Yet, is should be noted that this is **not** a good approach if you are aware of any fishery restriction that would consciously limit the fishing grounds to the fishermen (as, for example, fishing closure areas)
 
+The very last step is thus to reassign correctly those individual support areas. The following code lines shows how easily this can be done when the second approach from above is adopted:
 
-sampling station could be defined by only a small aggregated area 
+```R
+# 6.3) Setting support areas based on chosen input
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if(INCLUDE == "commercial" & SUPPORT_AREA == "Several"){
+  SupportAreaMatrix2[] <- SupportAreaMatrix[,1]
+  SupportAreaMatrix <- SupportAreaMatrix2 
+} else if(INCLUDE == "both" & SUPPORT_AREA == "Several"){
+  SupportAreaMatrix2[,1:(ncol(SupportAreaMatrix2)-1)] <- SupportAreaMatrix[,1]
+  SupportAreaMatrix <- SupportAreaMatrix2 
+} else if(INCLUDE == "commercial" & SUPPORT_AREA == "One"){
+  SupportAreaMatrix <- SupportAreaMatrix
+} else if (INCLUDE == "both" & SUPPORT_AREA =="One"){
+  SupportAreaMatrix <- SupportAreaMatrix
+}
+
+#image(gr, SupportAreaMatrix[,1]) #To see the progress..
+```
+
+***
+**VERY IMPORTANT** - the haul ID from the *tmp2* object (created in the previous [section](https://github.com/mcr89/LGNB/wiki/model.R-:-section-5) needs to match to the exact same row ID from your *datatot* data frame. By dealing with so many temporary data frames, the corresponded row ID can easily be mixed up which, in turn, can change completely the spatial indexation of your haul. This, in turn, will lead to very unrealistic parameter estimates and spatial predictions.
+
+To avoid such a mistake, the following line needs to be run as a security measure:
+
+```R
+# 6.4) Map haulid to data.frame rows 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# VERY IMPORTANT: haulid must match with the dataframe's row number (in increasing order)
+rowid <- match(as.character(tmp2$haulid),as.character(datatot$HLID))
+stopifnot(all(is.finite(rowid)))
+rowid <- factor(rowid)
+```
+
+**The *rowid* object will be later used in the TMB data section, as this security measure was applied all the way to the C++ file; believe it or not, but this can spare you a couple of days working hard in chasing for any potential error in your code lines. 
+***
