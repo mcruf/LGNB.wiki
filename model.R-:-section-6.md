@@ -19,7 +19,7 @@ From this pre-defined support area, you can decide whether you want to keep it f
 
 This later option is particularly useful if your fishery is highly dynamic at a smaller time-frame (as the example above, where the fishery change their fishing grounds every quarter of the year).
 
-Let's take a closer look on how this can be done:
+Let's take a closer look on how these methods can be done:
 
 ***
 
@@ -84,8 +84,7 @@ SupportAreaMatrix[]  <- SupportAreaMatrix>0
 SupportAreaMatrix    <- ifelse(SupportAreaMatrix==0,FALSE,TRUE)
 ```
 
-As mentioned earlier, if you think that your fishery would be better described through multiple support areas,
-you only need to change your split factor. From our example, we have seen that the fishery changes along the different quarters, so we define a quarterly split factor as follows:
+You have now accomplished the designation of a single support area. If you think, however, that  your fishery would be better described through multiple support areas, you only need to change your split factor. From our example, we have seen that the fishery changes along the different quarters, so we define a quarterly split factor as follows:
 
 ```R
 # 6.2) For multiple support areas
@@ -105,6 +104,25 @@ if(SUPPORT_AREA=="Several"){ # For multiple support areas
 }
 ```
 
+Note that the only difference between the single and multiple support areas relies on how you define your *split_area* column:
+
+```R
+datatot$split_area <- ifelse(as.character(datatot$Data)=="commercial", "commercial", "survey") #For single support area
+datatot$split_area2 <- ifelse(as.character(datatot$Data)=="commercial", as.character(datatot$YearQuarter), "survey") #For multiple support areas.
+```
+
+***
+**Obs.: If you want define a support area that is not necessarily time-dependent but more space-dependent (e.g., you are aware of specific fishing closure areas), you will need to adapt those few code lines.** 
+
+**The easiest way is to convert those fishing closures, for example, to shapefiles and overlap them to your spatial grid to identify those grid ID's that contains your shapefile.**
+***
+
+Here it should be stressed that the above defined support areas are very data driven. Data driven in a sense that for a particular year-quarter only one fishery could represent the data (hence only a small fraction of the study area is defined as the support area), whereas in reality multiple fishery could occur for the same time-period and which would consequently cover a much larger spatial extent to be defined as support area.
+
+In order to not limit the interpretations of your results, you can opt for two different approaches:
+* **1)**Create buffer zones around the sampling stations of your time-dependent support areas; this would increase the spatial extent of your support area. Note, nevertheless, that to do so you would need to adapt the code lines to your own taste. Note also that in this case a sensitivity analysis could be done to evaluate the impact of the buffer zones on your support areas and, consequently, on your results.
+
+* **2)**Take the information of the single support area (as defined in section 6.2 in the R-script), and copy-paste to the each individual support area. This might look like a very rough way of defining the individual support areas, but it still reflects where the bulk of the catches occurred within the time-series; thus, we are sure that the data-dependent support areas are all covered by this more general support area. Yet, is should be noted that this is **not** a good approach if you are aware of any fishery restriction that would consciously limit the fishing grounds to the fishermen (as, for example, fishing closure areas)
 
 
-
+sampling station could be defined by only a small aggregated area 
