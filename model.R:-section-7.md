@@ -10,8 +10,9 @@ You can do this fairly quick, as shown below:
 
 
 ````R
-# 7) TMB processing
-#~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Section 7: TMB processing
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # 7.1) Sparse matrices for GMRF: Q = Q0+delta*I
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
