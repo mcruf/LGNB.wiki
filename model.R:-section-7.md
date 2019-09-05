@@ -249,7 +249,7 @@ For instance, the métier effect is only present in the commercial data. Thus, w
 9100     survey                <NA>
 ```
 
-Thus, to circumvent this problem, we modified the *model.matrix* R function within our own created function (buildModelMatrices). The function provides a user-friendly interface, where you can specify your model in a similar way as done within a GLM(M)/GAM(M) formulation. The nice aspect of this function is that the fixed effect(s), random effect(s) and offset(s) can be defined as a standard model formula (see [section 8](https://github.com/mcr89/LGNB/wiki/model.R:-section-8) for more details).
+Thus, to circumvent this problem, we modified the *model.matrix* R function within our own created function (buildModelMatrices). The function provides a user-friendly interface, where you can specify your model in a similar way as done within a GLM(M)/GAM(M) formulation. The nice aspect of this function is that the fixed effect(s), random effect(s) and offset(s) can be defined as a standard model formula (see **[section 8](https://github.com/mcr89/LGNB/wiki/model.R:-section-8)** for more details).
 
 Here it should be noted that the function also ensures that the model matrix recognizes immediately which data type is used as an input (commercial, survey or commercial+survey), and thereby adapting itself according to the data considered. 
 
