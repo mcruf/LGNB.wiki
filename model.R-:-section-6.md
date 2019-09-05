@@ -30,9 +30,9 @@ If you are setting only one support area for the whole time-series, the easiest 
 
 
 ```R
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 6) Defining the support areas 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Section 6: Defining the support areas 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # To be used later in association with the alpha-parameter.
 
