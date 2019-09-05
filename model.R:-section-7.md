@@ -42,6 +42,7 @@ To link the data, you will basically need to associate the following basic eleme
 - Row ID (to avoid mismatch between row index to its correspondent haul index; **[see section 6](https://github.com/mcr89/LGNB/wiki/model.R-:-section-6)** 
 - Response variable;
 - Support area matrix (for the preferential sampling);
+- Data indicator;
 
 
 Here is how you can do this:
@@ -71,6 +72,7 @@ data <- list(
   } else if(SUPPORT_AREA == "One"){
     as.factor(datatot$split_area)
   },
+  Data=datatot$Data, # Recognizes the input data,
   h = mean(summary(as.polygons(gr))$side.length) # Optional; Can be used  to plot the spatial decorrelation as a function of distance
 )
 ``` 
@@ -109,7 +111,7 @@ This is how the *fit_model* function looks like:
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
-  time_levels <- levels(data$time) # There must be at least one time level; They MUST match between the two data types!
+  time_levels <- levels(data$time) # There must be at least one time levels; They MUST match between the two data types!
   grid_nlevels <- nlevels(data$gf)
   data$doPredict <- 0
   data$offset <- model_struct$offset 
@@ -122,7 +124,7 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
     DFpredict <- expand.grid(gf=levels(data$gf), time=levels(data$time))
     ## FIXME: We should include depth and covariates here !
     ##        But that requires depth on the entire grid...
-    Xpredict <- model.matrix(~time, data=DFpredict) ## 
+    Xpredict <- model.matrix(~time, data=DFpredict) ## <-- gear removed
     stopifnot( all( colnames(Xpredict) %in% colnames(data$X) ) ) ## Validity check
     tmp <- matrix(0, nrow(Xpredict), ncol(data$X))
     tmp[,match(colnames(Xpredict), colnames(data$X))] <- Xpredict
@@ -139,14 +141,13 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
     eta_density = matrix(0,nrow(Q0),length(time_levels)),
     eta_nugget = numeric(0),
     logdelta = -4,       # Check values
-    logscale = 0,        # Check values
+    logscale = 0,         # Check values
     logsd_nugget = 0,    # Check values
     time_corr = 2,       # Check values
     beta = rep(0, ncol(data$X)),
-    logphi = rep(0, length(data$response)>0 ),
+    logphi = rep(0, nlevels(data$Data) ),
     alpha = rep(0, nlevels(data$SupportAreaGroup))
   )
-  
   parameters$eta_static <- rep(0, grid_nlevels * with_static_field )
   parameters$logdelta_static <- rep(0, 1 * with_static_field )
   parameters$logscale_static <- rep(0, 1 * with_static_field )
@@ -172,8 +173,11 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
     map$alpha <- factor(rep(NA,nlevels(data$SupportAreaGroup)))
   } else if(ALPHA == "No" & INCLUDE == "survey"){
     map$alpha <- factor(rep(NA,nlevels(data$SupportAreaGroup)))
-  } else if(ALPHA == "Single"){
+  } else if(ALPHA == "Single I"){
     # map$alpha = factor(map$alpha)
+  } else if(ALPHA == "Single II"){
+    map$alpha <- factor(levels(data$SupportAreaGroup) != "survey") 
+    map$alpha = factor(map$alpha)
   } else if(ALPHA == "Multi"){
     # map$alpha = factor(map$alpha)
   } 
