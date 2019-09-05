@@ -13,9 +13,9 @@ Such a difference should be considered in the modelling procedure, as we do not 
 To do so, we first start by setting up a data frame that contains the information from the haul ID and it's start and end position. Then, we separately define two matrices, each informing the start and end positions of the haul, respectively.
 
 ````R
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 5) Discretize and associate hauls along grid cells 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Section 5: Discretize and associate hauls along grid cells 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 # 5.1) Setting a data frame containing the haul ID, and start and end long/lat of the haul
