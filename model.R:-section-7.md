@@ -99,7 +99,9 @@ Linking the parameters involves defining their initial values, which in most of 
 You should not need to change the values defined herein; nevertheless, it could happen that for your specific case study the model could not converge (or leads to non-realistic parameter estimates). This, in turn, could indicate (but not necessarily!) that the initial parameter values are not suited for your case study, and therefore you would need to change their initial values and see how sensitive the model results are to those changes.
 
 This parameter-linkage is done from within the *fit_model* function, that was specifically developed for the LGNB model.
-Besides specifying the parameter's initial values, it also creates the model object (through the MakeADFun function) and it's respective minimization (through the nlminb function). This is how the *fit_model* function looks like:
+Besides specifying the parameter's initial values, it also creates the model object (through the MakeADFun function) and it's respective minimization (through the nlminb function). 
+
+This is how the *fit_model* function looks like:
 
 ```R
 # 7.3.2) Optimize and minimize the objective function
