@@ -58,22 +58,22 @@ Here is how you can do this:
 # 7.3.1) Linking R data to TMB data
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 data <- list(
-  time = datatot$YearQuarter[rowid], # Temporal correlation 
-  gf = tmp2$gf, # Satial correlation
-  Q0 = Q0, # Spatial correlation
-  I = I, # Spatial correlation
-  Xpredict = matrix(0,0,0), # Covariate estimation matrix
-  Apredict = factor(numeric(0)), # Covariate prediction matrix (FIXME: disabled in this current version)
-  rowid = rowid ,
+  time = datatot$YearQuarter[rowid],
+  gf = tmp2$gf  ,              
+  rowid = rowid  ,
   response = datatot$Response,
+  Q0 = Q0,
+  I = I,
+  Xpredict = matrix(0,0,0),
+  Apredict = factor(numeric(0)),
   SupportAreaMatrix = SupportAreaMatrix,
-  SupportAreaGroup = if(SUPPORT_AREA == "Several"){ # Links the support area matrix to TMB
+  SupportAreaGroup = if(SUPPORT_AREA == "Several"){
     as.factor(datatot$split_area2)
   } else if(SUPPORT_AREA == "One"){
     as.factor(datatot$split_area)
   },
-  Data=datatot$Data, # Recognizes the input data,
-  h = mean(summary(as.polygons(gr))$side.length) # Optional; Can be used  to plot the spatial decorrelation as a function of distance
+  Data=datatot$Data,
+  h = mean(summary(as.polygons(gr))$side.length) #To be used later to plot the spatial decorrelation as a function of distance
 )
 ``` 
 
@@ -154,11 +154,14 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
   
   ## Plugin model specification
   if(!is.null(model_struct)) {
+    data$Xs                 <- model_struct$Xs
     data$X                  <- model_struct$Xf
     data$beta_r_fac         <- model_struct$beta_r_fac
     parameters$beta         <- model_struct$beta
     parameters$beta_r       <- model_struct$beta_r
+    parameters$beta_s       <- model_struct$beta_s
     parameters$beta_r_logsd <- model_struct$beta_r_logsd
+    data$which_beta_time    <- guess_time_effects_in_beta(data, time_levels)
   }
   
   ## Prior std dev on fixed effects (for robustness only)
@@ -219,6 +222,7 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
   s2 <- s[rownames(s) == "eta_density",]
   return(environment())
 }
+
 ```
 
 **This function looks indeed intimidating, but for your convenience, you do not need to modify anything on it (except, the initial values for the parameters, if extremely necessary)!**
