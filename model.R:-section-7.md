@@ -227,7 +227,31 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
 
 **This function looks indeed intimidating, but for your convenience, you do not need to modify anything on it (except, the initial values for the parameters, if extremely necessary)!**
 
+
+
 ***
+If you are interested in predicting the specie's abundance in relation to
+a set of environmental covariates, you need to make sure that you extract the values of the covariate for each
+single node of your grid.
+
+To do so, refer to the *Extract_Covariates_Predictions.R* script, at BLABLAA
+
+Having done this, you just need to run the lines below
+
+```R
+# 7.3.3) Include environmental covariates for prediction
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+covariates <- readRDS("C:/Users/mruf/Documents/LGNB/Data/pred_covariates.rds")
+
+attr(datatot, "static") <- covariates
+
+```
+
+***
+
+
+
 
 Now we are almost ready to fit our LGNB model, but one minor thing reminds, namely: building the model matrix.
 
