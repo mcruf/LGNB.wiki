@@ -25,9 +25,9 @@ I <- .symDiagonal(nrow(Q0))
 
 # 7.2) Compile LGNB model
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-if(.Platform$OS.type == "windows") setwd("C:/Users/mruf/Documents/LGNB/src") #Set your own directory where the C++ is stored
-compile("model.cpp")
-dyn.load(dynlib("model"))
+if(.Platform$OS.type == "windows") setwd("~/LGNB/src") #Set your own directory where the C++ is stored
+compile("LGNB.cpp")
+dyn.load(dynlib("LGNB"))
 ````
 
 ***
@@ -194,7 +194,7 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
   
   obj <- MakeADFun(data, parameters, random=c("eta_density","eta_nugget","eta_static","beta_r"),
                    profile = profile,
-                   map=map, DLL="model")
+                   map=map, DLL="LGNB")
   
   obj$env$tracepar <-TRUE
   
