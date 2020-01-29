@@ -242,7 +242,7 @@ Having done this, you just need to run the lines below
 # 7.3.3) Include environmental covariates for prediction
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-covariates <- readRDS("~pred_covariates.rds")
+covariates <- readRDS("~/pred_covariates.rds")
 
 attr(datatot, "static") <- covariates
 
