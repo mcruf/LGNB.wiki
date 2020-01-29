@@ -242,7 +242,7 @@ Having done this, you just need to run the lines below
 # 7.3.3) Include environmental covariates for prediction
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-covariates <- readRDS("C:/Users/mruf/Documents/LGNB/Data/pred_covariates.rds")
+covariates <- readRDS("~pred_covariates.rds")
 
 attr(datatot, "static") <- covariates
 
@@ -262,24 +262,25 @@ To do so, you could usually rely on the *model.matrix* R basic function. However
 For instance, the métier effect is only present in the commercial data. Thus, when binding both datasets, the final dataframe (herein called as *datatot*) will have empty factor levels for the survey data whenever the métier column is regarded.
 
 ```
-> datatot[1640:1655,c("Data","Metiers")]
+> datatot[160:175,c("Data","Metiers")]
+
            Data             Metiers
-2287 commercial OTB_DEF_>=105_1_120
 2288 commercial  OTB_DEF_90-104_0_0
 2290 commercial OTB_DEF_>=105_1_120
 2291 commercial OTB_DEF_>=105_1_120
 2292 commercial OTB_DEF_>=105_1_120
 2293 commercial OTB_DEF_>=105_1_120
 2297 commercial  OTB_DEF_90-104_0_0
-1809     survey                <NA>
-2100     survey                <NA>
-3100     survey                <NA>
-4100     survey                <NA>
-5100     survey                <NA>
-6100     survey                <NA>
-7100     survey                <NA>
-8100     survey                <NA>
-9100     survey                <NA>
+1        survey                <NA>
+2        survey                <NA>
+3        survey                <NA>
+4        survey                <NA>
+5        survey                <NA>
+6        survey                <NA>
+7        survey                <NA>
+8        survey                <NA>
+9        survey                <NA>
+10       survey                <NA>
 ```
 
 Thus, to circumvent this problem, we modified the *model.matrix* R function within our own created function (buildModelMatrices). The function provides a user-friendly interface, where you can specify your model in a similar way as done within a GLM(M)/GAM(M) formulation. The nice aspect of this function is that the fixed effect(s), random effect(s) and offset(s) can be defined as a standard model formula (see **[section 8](https://github.com/mcr89/LGNB/wiki/model.R:-section-8)** for more details).
@@ -287,6 +288,8 @@ Thus, to circumvent this problem, we modified the *model.matrix* R function with
 Here it should be noted that the function also ensures that the model matrix recognizes immediately which data type is used as an input (commercial, survey or commercial+survey), and thereby adapting itself according to the data considered. 
 
 ```R
+
+
 # 7.4) Model matrix
 #~~~~~~~~~~~~~~~~~~~
 buildModelMatrices <- function(fixed, random=NULL, ..., offset=NULL, static=NULL, data) {
