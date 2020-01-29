@@ -43,11 +43,13 @@ From the temporary data frame, it then follows:
 
 # 4.2) Building the grid
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-grid <- gridConstruct2(df,km=5,scale=1.2)
+grid <- gridConstruct2(df,km=20,scale=1.2)
 gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 # plot(gr)
 
 ````
+
+**For computational convenience in the present example, we choose a 20 x 20 Km grid.**
 
 To build the grid you could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
@@ -71,6 +73,7 @@ Here you can compare the standard and filtered grid
 
 ![spatialGrid](https://user-images.githubusercontent.com/31245558/63942535-3bccc680-ca6e-11e9-829d-f67f4c49f835.png)
 
+**Note that this is based on a 5x5 Km grid**
 ***
 
 **Obs.: Bear in mind that the gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
