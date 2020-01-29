@@ -11,7 +11,7 @@ The LGNB model is a flexible framework that allows the user to define a set of d
 * **Preferential sampling parameter (alpha) computation**
 
 The script therefore starts by defining these inputs and which will be used later as a default version when running the model. This step is rather a matter of taste as some users prefer to specify those inputs directly along the code.
-However, this section is highly recommended if you are going to run several models at the same time and/or run them on the server.  
+However, this section is highly recommended if you are going to run several models at the same time and/or run them on a HPC.  
 
 ***
 
