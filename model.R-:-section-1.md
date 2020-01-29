@@ -106,7 +106,7 @@ stopifnot(INCLUDE %in% c("commercial", "survey", "both"))
 
 
 
-> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you only one stock, if you have only survey or commercial data, etc.) 
+> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you only have one stock, or if you are using only one data source, etc.) 
 
 
 Now let's go to [Section 2](https://github.com/mcr89/LGNB/wiki/model.R-:-section-2)
