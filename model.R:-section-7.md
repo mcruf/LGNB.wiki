@@ -234,7 +234,7 @@ If you are interested in predicting the specie's abundance in relation to
 a set of environmental covariates, you need to make sure that you extract the values of the covariate for each
 single node of your grid.
 
-To do so, refer to the *Extract_Covariates_Predictions.R* script, at BLABLAA
+To do so, refer to the *Extract_Covariates_Predictions.R* script, in the **[R folder](https://github.com/mcr89/LGNB/tree/master/R)**
 
 Having done this, you just need to run the lines below
 
