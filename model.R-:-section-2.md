@@ -46,7 +46,7 @@ survey <- readRDS("survey.rds")
 survey$stock <- ifelse(survey$Area=="21","KAT","WBS") #Setting stock based on ICES area (KAT=21, WBS=22-24)
 
 
-# Subset data for a particular time frame
+# Subset data for a particular stock and/or time frame
 survey <- filter(survey, stock == STOCK)
 
 
