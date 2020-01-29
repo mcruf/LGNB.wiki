@@ -3,7 +3,7 @@
 You are now ready to fit the LGNB model according to different model structures. This means that you can test models with and without random/fixed effects, and find the model that best describes your ecological process under concern. 
 
 
-Let's see some examples from the models that were tested in the **[LGNB paper](www.google.com)**:
+Let's see some examples from the models that were tested forthe **[LGNB paper](www.google.com)**:
 
 ```R
 #~~~~~~~
