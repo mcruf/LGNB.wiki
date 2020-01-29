@@ -40,7 +40,7 @@ commercial[,c("Month","Year","Quarter","Area","Sediment","Metiers","Data","Haul_
 
 
 
-# 2.2.2) Load scientific survey data (Fishery~indepdendent)
+# 2.2.2) Load scientific survey data (Fishery-indepdendent)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 survey <- readRDS("survey.rds")
 survey$stock <- ifelse(survey$Area=="21","KAT","WBS") #Setting stock based on ICES area (KAT=21, WBS=22-24)
