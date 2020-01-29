@@ -43,13 +43,13 @@ From the temporary data frame, it then follows:
 
 # 4.2) Building the grid
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-grid <- gridConstruct2(df,km=20,scale=1.2)
+grid <- gridConstruct2(df,km=10,scale=1.2)
 gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 # plot(gr)
 
 ````
 
-**For computational convenience in the present example, we choose a 20 x 20 Km grid.**
+**For computational convenience in the present example, we choose a 10 x 10 Km grid.**
 
 To build the grid you could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
