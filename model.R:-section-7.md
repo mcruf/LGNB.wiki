@@ -265,7 +265,7 @@ Here it should be noted that the function also ensures that the model matrix rec
 ```R
 # 7.4) Model matrix
 #~~~~~~~~~~~~~~~~~~~
-buildModelMatrices <- function(fixed, random=NULL, ..., offset=NULL, data) {
+buildModelMatrices <- function(fixed, random=NULL, ..., offset=NULL, static=NULL, data) {
   mm <- function(formula, data) {
     ##myna<-function(object,...){object[is.na(object)]<-0; object}
     mf <- model.frame(formula, data, na.action=na.pass)
@@ -278,6 +278,11 @@ buildModelMatrices <- function(fixed, random=NULL, ..., offset=NULL, data) {
     Xr <- lapply(list(random, ...), mm, data=data)
   else
     Xr <- list(matrix(NA, nrow(Xf), 0))
+  if(!is.null(static))
+    Xs <- mm(static, data=attr(data,"static"))
+  else
+    #Xs <- matrix(NA, 0, 0) # Kasper's version; works on my local machine but not in hpc
+    Xs <- matrix(NA, nrow(gr), 0) #works on both local machine and hpc
   nr <- sapply(Xr, ncol)
   nf <- ncol(Xf)
   beta <- rep(0, nf)
@@ -285,9 +290,12 @@ buildModelMatrices <- function(fixed, random=NULL, ..., offset=NULL, data) {
   beta_r_fac <- factor(rep(1:length(nr), nr))
   beta_r_logsd <- rep(0, nlevels(beta_r_fac))
   offset <- eval(offset, data)
+  ns <- ncol(Xs)
+  beta_s <- rep(0, ns)
   if(!is.null(offset)) stopifnot(is.numeric(offset)) else offset <- numeric(0)
-  list(Xf=cbind(Xf, do.call("cbind", Xr)), nr=nr, nf=nf, beta=beta, beta_r=beta_r, beta_r_fac=beta_r_fac, beta_r_logsd=beta_r_logsd, offset=offset)
+  list(Xf=cbind(Xf, do.call("cbind", Xr)), Xs=Xs, nr=nr, nf=nf, ns=ns, beta=beta, beta_s=beta_s, beta_r=beta_r, beta_r_fac=beta_r_fac, beta_r_logsd=beta_r_logsd, offset=offset)
 }
+
 ```
 ***
 
