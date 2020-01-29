@@ -53,15 +53,16 @@ The if-else statement starts first by the cohort-level response variable (in cas
 ***
 
 
-The **yearclass** argument in the function is taken from the inputs you specified in section 1. So from our data example, assuming that we have hypothetically chosen the 2008 yearclass for our cohort and knowing that the last year for which we have data is 2016, the final *df_cohort* data frame will be composed by all the time levels from 2008-Q1 all the way up to 2016-Q4.
+The **yearclass** argument in the function is taken from the inputs you specified in section 1. So from our data example, assuming that we have hypothetically chosen the 2015 yearclass for our cohort and knowing that the last year for which we have data is 2016, the final *df_cohort* data frame will be composed by all the time levels from 2015-Q1 all the way up to 2016-Q4.
 
 Having prepared this dummy data frame, you will then be able to apply the *extract_cohort_quarter* function which, as it says by itself, ensures that you get Numbers-at-YearQuarter cohort. Note that once having applied this function, your new data frame (either cohort_com or cohort_sur) will now have 2 extra columns, namely: *Response* and *Cohort*. The response column relates to the column that will be later used as the response variable; it represents thus the numbers of individuals on a YearQuarter basis (for the cohort you chose). The second column is just an identifier to ease your understanding on which age group is being anaylzed for a particular time step. For example, if you run
 
 ````R
- cohort_com[15500:15505,]
+ tail(cohort_com)
 ````
 
-you will see that we are now into the Year 2014, Quarter 1, and Age group 6. Compare now your *Response* column against your *Age_6* column. See, the numbers are the same, this means that everything is correct, i.e., we are following the correct cohort.
+you will see that we are now into the Year 2016, Quarter 4, and Age group 1. Compare now your *Response* column against your *Age_1* column. See, the numbers are the same, this means that everything is correct, i.e., we are following the correct cohort. 
+
 
 You should definitively run those lines individually to see what each line is doing; this will provide you a better overview of what is being done!
 
