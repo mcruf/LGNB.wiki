@@ -32,7 +32,7 @@ comFULL$stock <- ifelse(comFULL$Area=="21","KAT","WBS") #Setting stock based on 
 
 
 # Subset data for a particular stock and/or time frame
-commercial <- subset(comFULL, stock == STOCK)
+commercial <- subset(comFULL, stock == STOCK  & Year %in% c(2015:2016))
 
 
 # Drop unused factor levels
@@ -47,15 +47,16 @@ survey$stock <- ifelse(survey$Area=="21","KAT","WBS") #Setting stock based on IC
 
 
 # Subset data for a particular stock and/or time frame
-survey <- filter(survey, stock == STOCK)
+survey <- filter(survey, stock == STOCK  & Year %in% c(2015:2016))
 
 
 # Drop unused factor levels
 survey[,c("Haul_ID","Month","Year","Quarter","Area","Data","TimeYear","Sediment")] <- lapply(survey[,c("Haul_ID","Month","Year","Quarter","Area","Data","TimeYear","Sediment")], factor)
 
 ````
+For convenience, for the present example the dataset was subsetted only for the 2015-2016 period; yet, the whole dataset provides a time-series from 2005-2016.
 
-As you can see from the datasets, both comprises the period of 2005-2016. Moreover, both have columns related to numbers-at-age (Age_0-Age_8) and numbers-at-size (SG_1-SG_14), but you do not necessarily need to have those two together in the same data frame. 
+As you can see from the datasets, both have columns related to numbers-at-age (Age_0-Age_8) and numbers-at-size (SG_1-SG_14), but you do not necessarily need to have those two together in the same data frame. 
 
 Also, some intrinsic differences between both datasets stands out when you look more closely. For example, the commercial data includes two columns that are not present in the survey, namely the vessel length in categories (VE_LENcat), and the Métiers. 
 
