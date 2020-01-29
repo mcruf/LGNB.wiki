@@ -61,22 +61,24 @@ if (MODEL_FORMULA == "m3") {
 
 ```
 
-Model matrices were now built in such way that it allows to include both fixed and random effects;
+The Model matrices were now built in such way that it allows to include both fixed and random effects;
 If random effects are included, then a separated formula needs to be specified for each random effect,apart from the fixed effect formula;
 
 E.g.: buildModelMatrices (~ Fix_A + Fix_B, ~ Random_C -1, ~ Random_D -1);
 In this example, two variables (A and B) are included as fixed effect, and two as random (C and D);
 
-Note that when a model contains one or more factor covariate (either as fixed or random effect)
+When a model contains one or more factor covariate (either as fixed or random effect)
 that is data-specific (e.g. metier), one needs to fit the model in such way that it runs with
 the whole formula structure (~ time, ~ metier - 1) for the data in which the factor is present
 (in this case commercial and combined model), and with a subsetted formula structure (~ time)
 for the data in which the factor does not appear (in this case the survey model)
 
-Note, also, that the buildMoldeMatrices function allows you to specify
-two ways of including the fixed effect of the covariates (if present).
-The first way includes the covariates in the observation process, while the
-second way does it in the latent process. 
+Moreover, the buildMoldeMatrices function allows you to specify
+two ways of including the fixed effect of the covariates (if present), namely:
+*covariate in the observation process
+*covariate in the latent process
+
+
 Including covariates in the observation process allows to account for factors that are
 thought to affect the catchability, whereas in the second case it accounts for factors
 that are believed to affect the underlying abundance density field.
