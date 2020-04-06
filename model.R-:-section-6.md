@@ -6,11 +6,11 @@ The easiest (and quickest!) way to define the support area, is by a visual inspe
 
 ***
 
-![SamplingStations_new](https://user-images.githubusercontent.com/31245558/63971438-b9acc400-caa6-11e9-99b1-02188aeb3c76.png)
+![SamplingStations_new](https://user-images.githubusercontent.com/31245558/78539812-757b6200-77f3-11ea-8614-7c2a5e3396de.png)
 
 ***
 **Note, however, that this picture changes radically when you start looking at the hauls positions on a more refined time scale as, for example, a quarterly resolution**
-![YQSamplingStations](https://user-images.githubusercontent.com/31245558/64026145-79992000-cb3e-11e9-90b7-49216fa809b8.png)
+![YQSamplingStations](https://user-images.githubusercontent.com/31245558/64026145-79992000-cb3e-11e9-90b7-49216fa809b8.png) 
 ***
 
 The above visual inspection tells you that most of the Western Baltic Sea can be assigned as the so-called *support area*.
