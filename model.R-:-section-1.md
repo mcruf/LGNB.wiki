@@ -28,7 +28,7 @@ If more stocks are present, you need to add them in the vector and adjust the sc
 
 
 ````R
-DATA  <- c("commercial", "survey", "both") [1] # Vector for data entries 
+DATA  <- c("commercial", "survey", "both") [3] # Vector for data entries 
 ````
 In this step you specify a vector for all your data entries that you want to test in your model. You can apply it either separately for each data source (commercial or survey data) or for both data sources combined (integrated model; commercial + survey). The default configuration was set to the integrated data, but you can easily switch the number in the bracket to 1 or 2.
 
