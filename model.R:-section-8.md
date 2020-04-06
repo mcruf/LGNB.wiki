@@ -9,14 +9,8 @@ If random effects are included, then a separated formula needs to be specified f
 E.g.: buildModelMatrices (~ Fix_A + Fix_B, ~ Random_C -1, ~ Random_D -1);
 In this example, two variables (A and B) are included as fixed effect, and two as random (C and D);
 
-When a model contains one or more factor covariate (either as fixed or random effect)
-that is data-specific (e.g. metier), one needs to fit the model in such way that it runs with
-the whole formula structure (~ time, ~ metier - 1) for the data in which the factor is present
-(in this case commercial and combined model), and with a subsetted formula structure (~ time)
-for the data in which the factor does not appear (in this case the survey model)
 
-Moreover, the buildMoldeMatrices function allows you to specify
-two ways of including the fixed effect of the covariates (if present), namely:
+The buildMoldeMatrices function allows you to specify two ways of including the fixed effect of the covariates (if present), namely:
 * **covariate in the observation process**
 * **covariate in the latent process**
 
@@ -41,16 +35,22 @@ Let's see some examples:
 ## M1 ##
 #~~~~~~~
 
-# Fixed effects: time-period (only in the observation process)
-# Random effects: vessel length (VE_LENcat) & metier(Metiers)
+# Fixed effect on catchability
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Fixed effects on observation process: time-period (in both data sources), metiers (commercial data), Ship (survey data)
+# Fixed effects on latent process: None
+# Random effects: vessel ID (whenever commercial data is considered)
 # Offset: log(haul duration)
+
 if (MODEL_FORMULA == "m1") {
-  if (INCLUDE %in% c("commercial", "both")) {
-    m1 <- buildModelMatrices(fixed = ~ -1 + TimeYear, random = ~ -1 + Metiers,~ -1 + VE_LENcat, offset = quote(log(HaulDur)), data = datatot)
+  if(DATA == "commercial"){
+    m1 <- buildModelMatrices(~  -1 + YearQuarter + metiers,~ random = -1 + VESSELID, offset= quote(log(HaulDur)), data=datatot)
+  } else if(DATA == "survey"){
+    m1 <- buildModelMatrices(~ -1 + YearQuarter + Ship, offset = quote(log(HaulDur)), data=datatot)
   } else {
-    m1 <- buildModelMatrices(fixed = ~ -1 + TimeYear, offset = quote(log(HaulDur)), data = datatot)
+    m1 <- buildModelMatrices(~ -1 + YearQuarter + Ship + Data + metiers, random = ~ -1 + VESSELID, offset= quote(log(HaulDur)), data=datatot)
   }
-  env1 <- fit_model(data, m1, with_static_field = F)
+  system.time( env1 <- fit_model(data, m1, with_static_field = F, profile=F) )
 }
 
 
@@ -59,9 +59,11 @@ if (MODEL_FORMULA == "m1") {
 ## M2 ##
 #~~~~~~~
 
-# Fixed effects: time-period and depth (both in the observation process)
-# Random effects: vessel length (VE_LENcat) & metier(Metiers)
-# Offset: log(haul duration)
+# Fixed-effect of depth on catchability
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# Same as m1, but including an environmental covariate in the observation process.
+
 if (MODEL_FORMULA == "m2") {
   if (INCLUDE %in% c("commercial", "both")) {
     m2 <- buildModelMatrices(fixed = ~ -1 + TimeYear + Depth, random = ~ -1 + Metiers, ~ -1 + VE_LENcat, offset = quote(log(HaulDur)),  data = datatot)
@@ -78,9 +80,14 @@ if (MODEL_FORMULA == "m2") {
 ## M3 ##
 #~~~~~~~
 
-# Fixed effects: time-period (the observation process) and depth (latent process)
-# Random effects: vessel length (VE_LENcat) & metier(Metiers)
+# Fixed effect on catchability and latent field
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# Fixed effects on observation process: time-period (in both data sources), metiers (commercial data), Ship (survey data), and depth 
+# Fixed effects on latent process: Depth
+# Random effects: vessel ID (whenever commercial data is considered)
 # Offset: log(haul duration)
+
 if (MODEL_FORMULA == "m3") {
   if (INCLUDE %in% c("commercial", "both")) {
     m3 <- buildModelMatrices(fixed = ~ -1 + TimeYear, random = ~ -1 + Metiers, ~ -1 + VE_LENcat, static = ~ -1 + depth ,offset = quote(log(HaulDur)), data = datatot)
