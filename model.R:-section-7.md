@@ -260,25 +260,19 @@ To do so, you could usually rely on the *model.matrix* R basic function. However
 For instance, the métier effect is only present in the commercial data. Thus, when binding both datasets, the final dataframe (herein called as *datatot*) will have empty factor levels for the survey data whenever the métier column is regarded.
 
 ```
-> datatot[160:175,c("Data","Metiers")]
-
-           Data             Metiers
-2288 commercial  OTB_DEF_90-104_0_0
-2290 commercial OTB_DEF_>=105_1_120
-2291 commercial OTB_DEF_>=105_1_120
-2292 commercial OTB_DEF_>=105_1_120
-2293 commercial OTB_DEF_>=105_1_120
-2297 commercial  OTB_DEF_90-104_0_0
-1        survey                <NA>
+> datatot[118:128,c("Data","metiers")]
+           Data             metiers
+172  commercial PTB_DEF_>=105_1_120
+176  commercial PTB_DEF_>=105_1_120
+177  commercial PTB_DEF_>=105_1_120
+178  commercial PTB_DEF_>=105_1_120
+179  commercial PTB_DEF_>=105_1_120
+180  commercial PTB_DEF_>=105_1_120
+1809     survey                <NA>
 2        survey                <NA>
 3        survey                <NA>
-4        survey                <NA>
-5        survey                <NA>
-6        survey                <NA>
-7        survey                <NA>
-8        survey                <NA>
-9        survey                <NA>
-10       survey                <NA>
+4100     survey                <NA>
+5100     survey                <NA>
 ```
 
 Thus, to circumvent this problem, we modified the *model.matrix* R function within our own created function (buildModelMatrices). The function provides a user-friendly interface, where you can specify your model in a similar way as done within a GLM(M)/GAM(M) formulation. The nice aspect of this function is that the fixed effect(s), random effect(s) and offset(s) can be defined as a standard model formula (see **[section 8](https://github.com/mcr89/LGNB/wiki/model.R:-section-8)** for more details).
