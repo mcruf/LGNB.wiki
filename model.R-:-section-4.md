@@ -15,7 +15,7 @@ devtools::install_github("kaskr/gridConstruct",subdir="gridConstruct") # To inst
 
 ***
 Before building the grid, you need to define a temporary data frame with the mean geolocations of each sampling station.
-Here it is **VERY IMPORTANT** to keep the same spatial grid for both data sets (even when using only one). To do so, we recommend taking one data type (e.g., commercial) and keep it fixed in the script, as in our case study:
+Here it is **VERY IMPORTANT** to keep the same spatial grid for both data sets (even when using only one). To do so, we recommend taking one data type (e.g., commercial) as a reference. See from our case study below:
  
 
 
@@ -49,7 +49,7 @@ gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 
 ````
 
-**For computational convenience in the present example, we choose a 10 x 10 Km grid.**
+**Note that for the example here, we choose a very coarse grid (30 x 30 km). This will speed-up considerably the time to run the model. But when applying to your data, a more refined grid is highly recommended.**
 
 To build the grid you could directly call the *gridConstruct* function from the gridConstruct R-package. 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
@@ -73,7 +73,7 @@ Here you can compare the standard and filtered grid
 
 ![spatialGrid](https://user-images.githubusercontent.com/31245558/63942535-3bccc680-ca6e-11e9-829d-f67f4c49f835.png)
 
-**Note that this is based on a 5x5 Km grid**
+**Note that the grid above is based on a 5x5 Km grid.**
 ***
 
 **Obs.: Bear in mind that the gridFilter function takes only the ICES rectangle as reference; hence, if your study area is outside Europe you will likely need to fully adapt this function to your own case study** 
