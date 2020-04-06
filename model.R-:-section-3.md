@@ -1,6 +1,6 @@
 ### Section 3: Binding data
 
-In order to be able to use the LGNB model on a combined mode, i.e., applied on commercial and survey data simultaneously, it is of utmost importance to bind both datasets into a single data frame. 
+In order to be able to use the LGNB model on an integrated mode, i.e., applied on commercial and survey data simultaneously, it is of utmost importance to bind both datasets into a single data frame. 
 
 You could  skip this step if you were interested in applying the model solely on commercial or survey data; nevertheless, this would require major adaptations along the script and we therefore recommend following this section thoroughly even if you are using only one data type.
 
@@ -37,9 +37,8 @@ if(RESPONSE == "Cohort"){
   cohort_com <- extract_cohort_quarter(commercial,df_cohort) #Extract cohort for commercial data
   cohort_sur <- extract_cohort_quarter(survey,df_cohort) #Extract cohort for survey data
   
-  cohort_com <- transform(cohort_com, HLID=Haul_ID, HaulDur=HaulDuration_hours)
-  cohort_sur <- transform(cohort_sur, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon,HLID=Haul_ID)
-
+  cohort_com <- transform(cohort_com, HLID=HAULID, HaulDur=haulduration_hours)
+  cohort_sur <- transform(cohort_sur, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon, HLID=Haul_ID)
  
 ````
 
@@ -47,13 +46,13 @@ The if-else statement starts first by the cohort-level response variable (in cas
 
 
 ***
-**NOTE: The *extractCohortLevels* function was built in such way that the information is set on a Year-Quarter level, as we were interested in following cohorts on a Year-Quarter basis. If you want follow your cohort on a different time level as we did, say on a yearly or monthly basis, then you will need to adapt the *extractCohortLevels* function accordingly!**
+**NOTE: The *extractCohortLevels* function was built in such way that the information is set on a Year-Quarter level, as initially we were interested in following cohorts on a Year-Quarter basis. If you want follow your cohort on a different time level, say on a yearly or monthly basis, then you will need to adapt the *extractCohortLevels* function in the *utilities.R* script accordingly!**
 
 **Note also that in cases where one dataset has a particular time level, say, Year 2008 Quarter 3, but the other doesn't, the function will ensure that this level will be included (but in this case it will be an empty time level).**
 ***
 
 
-The **yearclass** argument in the function is taken from the inputs you specified in section 1. So from our data example, assuming that we have hypothetically chosen the 2015 yearclass for our cohort and knowing that the last year for which we have data is 2016, the final *df_cohort* data frame will be composed by all the time levels from 2015-Q1 all the way up to 2016-Q4.
+The **yearclass** argument in the function is taken from the inputs you specified in section 1. So from our data example, assuming that we have hypothetically chosen the 2005 yearclass for our cohort and knowing that the last year for which we have data is 2016, the final *df_cohort* data frame will be composed by all the time levels from 2005-Q1 all the way up to 2016-Q4.
 
 Having prepared this dummy data frame, you will then be able to apply the *extract_cohort_quarter* function which, as it says by itself, ensures that you get Numbers-at-YearQuarter cohort. Note that once having applied this function, your new data frame (either cohort_com or cohort_sur) will now have 2 extra columns, namely: *Response* and *Cohort*. The response column relates to the column that will be later used as the response variable; it represents thus the numbers of individuals on a YearQuarter basis (for the cohort you chose). The second column is just an identifier to ease your understanding on which age group is being anaylzed for a particular time step. For example, if you run
 
