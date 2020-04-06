@@ -6,7 +6,7 @@ The easiest (and quickest!) way to define the support area, is by a visual inspe
 
 ***
 
-![SamplingStations_new](https://user-images.githubusercontent.com/31245558/78539812-757b6200-77f3-11ea-8614-7c2a5e3396de.png)
+![SamplingStations_new](https://user-images.githubusercontent.com/31245558/78542827-09e7c380-77f8-11ea-951f-564b7ade9bea.png)
 
 ***
 The above visual inspection tells you that most of the Western Baltic Sea can be assigned as the so-called *support area*.
