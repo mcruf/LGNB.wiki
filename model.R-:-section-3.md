@@ -78,16 +78,16 @@ Now, in case you chose your response variable either on an AgeGroup or SizeGroup
   # 3.1.2) AgeGroup-basis
   #~~~~~~~~~~~~~~~~~~~~~~~~
 } else if (RESPONSE == "AgeGroup"){
-  age_com   <- transform(commercial, HLID=Haul_ID, HaulDur=HaulDuration_hours,numYear = as.numeric( as.character(Year)))
-  age_sur   <- transform(survey, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon,HLID=Haul_ID, numYear = as.numeric(as.character(Year)))
+  age_com   <- transform(commercial, HLID=HAULID, HaulDur=haulduration_hours)
+  age_sur   <- transform(survey, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon,HLID=Haul_ID)
+ 
   
   
   # 3.1.3) SizeGroup-basis
   #~~~~~~~~~~~~~~~~~~~~~~~~
 } else if(RESPONSE == "SizeGroup"){
-  size_com <- transform(commercial, HLID=Haul_ID, HaulDur=HaulDuration_hours,numYear = as.numeric( as.character(Year)))
-  size_sur <- transform(survey, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon, HLID=Haul_ID, numYear = as.numeric(as.character(Year)))
-  
+ size_com <- transform(commercial, HLID=HAULID, HaulDur=haulduration_hours)
+  size_sur <- transform(survey, latStart=lat, lonStart=lon, latEnd=lat, lonEnd=lon,HLID=Haul_ID) 
 }
 
 ````
@@ -101,23 +101,23 @@ Now that we have arranged the data properly, we are ready to bind them into a si
 
 # 3.4) Bind both datasets into a single data frame
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-if(RESPONSE == "Cohort" & INCLUDE =="both"){
+if(RESPONSE == "Cohort" & DATA =="both"){
   datatot <- mybind(cohort_com, cohort_sur)
-} else if(RESPONSE == "Cohort" & INCLUDE == "survey"){
+} else if(RESPONSE == "Cohort" & DATA == "survey"){
   datatot <- cohort_sur
-} else if(RESPONSE == "Cohort" & INCLUDE == "commercial"){
+} else if(RESPONSE == "Cohort" & DATA == "commercial"){
   datatot <- cohort_com
-} else if (RESPONSE == "AgeGroup" & INCLUDE == "both"){
+} else if (RESPONSE == "AgeGroup" & DATA == "both"){
   datatot <- mybind(age_com, age_sur)
-} else if (RESPONSE == "AgeGroup" & INCLUDE == "survey") {
+} else if (RESPONSE == "AgeGroup" & DATA == "survey") {
   datatot <- age_sur
-} else if (RESPONSE == "AgeGroup" & INCLUDE == "commercial"){
+} else if (RESPONSE == "AgeGroup" & DATA == "commercial"){
   datatot <- age_com
-} else if (RESPONSE == "SizeGroup" & INCLUDE == "both"){
+} else if (RESPONSE == "SizeGroup" & DATA == "both"){
   datatot <- mybind(size_com, size_sur)
-} else if (RESPONSE == "SizeGroup" & INCLUDE == "survey"){
+} else if (RESPONSE == "SizeGroup" & DATA == "survey"){
   datatot <- size_sur
-} else if(RESPONSE == "SizeGroup" & INCLUDE == "commercial")
+} else if(RESPONSE == "SizeGroup" & DATA == "commercial")
   datatot <- size_com
 
 ````
@@ -136,23 +136,23 @@ Now let's have a look into the script:
 #~~~~~~~~~~~~~~~~~~~~~~
 if(RESPONSE == "AgeGroup"){
   if(AGE == "A0"){
-    datatot$Response <- as.numeric(paste(datatot$age_0))
+    datatot$Response <- as.numeric(paste(datatot$Age_0))
   } else if(AGE == "A1"){
-    datatot$Response <- as.numeric(paste(datatot$age_1))
+    datatot$Response <- as.numeric(paste(datatot$Age_1))
   } else if (AGE == "A2") {
-    datatot$Response <- as.numeric(paste(datatot$age_2))
+    datatot$Response <- as.numeric(paste(datatot$Age_2))
   } else if (AGE == "A3"){
-    datatot$Response <- as.numeric(paste(datatot$age_3))
+    datatot$Response <- as.numeric(paste(datatot$Age_3))
   } else if (AGE == "A4"){
-    datatot$Response <- as.numeric(paste(datatot$age_4))
+    datatot$Response <- as.numeric(paste(datatot$Age_4))
   } else if (AGE == "A5"){
-    datatot$Response <- as.numeric(paste(datatot$age_5))  
+    datatot$Response <- as.numeric(paste(datatot$Age_5))  
   } else if (AGE == "A6"){
-    datatot$Response <- as.numeric(paste(datatot$age_6))
+    datatot$Response <- as.numeric(paste(datatot$Age_6))
   } else if (AGE == "A7"){
-    datatot$Response <- as.numeric(paste(datatot$age_7))
+    datatot$Response <- as.numeric(paste(datatot$Age_7))
   } else if (AGE == "A8"){
-    datatot$Response <- as.numeric(paste(datatot$age_8))
+    datatot$Response <- as.numeric(paste(datatot$Age_8))
   }
 }
 
@@ -190,7 +190,6 @@ if(RESPONSE == "SizeGroup"){
     datatot$Response <- as.numeric(paste(datatot$SG_14))
   }
 }
-
 
 ````
 
