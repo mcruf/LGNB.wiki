@@ -1,14 +1,13 @@
 ### Section 1: Default inputs
-The LGNB model is a flexible framework that allows the user to define a set of different inputs, such as:
+The LGNB model is a flexible framework that allows the user to define a set of different inputs, such as the:
 * **Stock identity**
 
 * **Type of data (commercial, survey, commercial+survey)**
 
-* **Type of the response variable (needs to be a count data!)**
+* **Type of the response variable (as long as count data is considered!)**
 
-* **Type of support area (for the preferential sampling nature of the commercial data)**
+* **Sampling nature (randomized (e.g., survey) or targeted (preferential sampling of e.g, commercial data))**
 
-* **Preferential sampling parameter (alpha) computation**
 
 The script therefore starts by defining these inputs and which will be used later as a default version when running the model. This step is rather a matter of taste as some users prefer to specify those inputs directly along the code.
 However, this section is highly recommended if you are going to run several models at the same time and/or run them on a HPC.  
@@ -25,16 +24,16 @@ STOCK <- c("WBS","KAT")[1]
 ````
 Here you can specify to which stock the data should be subsetted. In this example, the only option is either the Western Baltic Sea (WBS) or Kattegat (KAT) cod stocks, where WBS stock is set as default. 
 
-If more stocks are present, you need to add them in the vector!
+If more stocks are present, you need to add them in the vector and adjust the script accordingly!
 
 
 ````R
-INCLUDE  <- c("commercial", "survey", "both") [3] # Vector for data entries 
+DATA  <- c("commercial", "survey", "both") [1] # Vector for data entries 
 ````
-In this step you specify a vector for all your data entries that you want to test in your model. You can apply it either separately for each data source (commercial or survey data) or for both data sources combined (commercial + survey). The default configuration was set to the combined data, but you can easily switch the number in the bracket to 1 or 2.
+In this step you specify a vector for all your data entries that you want to test in your model. You can apply it either separately for each data source (commercial or survey data) or for both data sources combined (integrated model; commercial + survey). The default configuration was set to the integrated data, but you can easily switch the number in the bracket to 1 or 2.
 
 ***
-> **IMPORTANT**: Bear in mind that the names you specify in this vector will need to be consistent throughout the rest of script!
+> **IMPORTANT**: Bear in mind that the names you specify in this vector will need to be consistent throughout the rest of the script!
 ***
 
 ``````R
@@ -43,33 +42,19 @@ RESPONSE <- c("SizeGroup","AgeGroup","Cohort")[2]
 Choose whether the model should be applied on a Cohort-basis (when Numbers-at-age is used), or separately for each Size or Age group. If the total number of individuals per Size or Age is used, you can add an additional character in the vector (e.g., Ntot) and adapt the script accordingly. Here the default is set to *AgeGroup*.
 
 ``````R
-ALPHA <- c("No","Single","Multi")[3]
-SUPPORT_AREA <- c("One","Several")[2] 
+PS <- c("No","One","Two")[1] #Define how the sampling nature should be accounted for
 ``````
-Here it is indicated whether the preferential sampling behaviour should be accounted for and, if so, whether only one or several alpha-parameters should be computed. Combinations include:
+Here it is indicated whether the preferential sampling behaviour (PS) should be accounted for. The default is that no PF
 
-@ **ALPHA = "No"** -> Models without alpha parameter (MNA model); can be specified either to models based on one or several support areas.
+@ **PS = "No"** -> No preferential sampling is accounted for; hence, no alpha parameter is computed
 
-@ **ALPHA = "Single"** -> Models with a single alpha parameter (MSA model); Used when commercial data are described by only one support area for the entire time series; Can also be applied if the PS should be tested on the survey data;
+@ **PS = "One"** -> Preferential sampling is accounted only for the **commercial data.**
 
-@ **ALPHA = "Multi"** -> Models with multiple alpha parameters (MMA model); Used when commercial data are described by multiple support areas throughout the time series; Does NOT apply to survey data;
+@ **PS = "Two"** -> Preferential sampling is accounted in both survey and commercial data; applies only to the integrated model (DATA="both"); hence, one alpha parameter is computed for each data source
 
-In this case, the correct input combination for each PS correction method is as follows:
-* **MNA:** ALPHA="NO" & SUPPORT_AREA="One" 
-* **MSA:** ALPHA="Single" & SUPPORT_AREA="One"
-* **MMA:** ALPHA="Multi" & SUPPORT_AREA="Several"
+We normally assume that the survey data does not suffer from a preferential sampling. Thus, when indication only "One" PS in the list above, it will not compute the PS if the survey data is considered. However, it might be of interest to attest its non preferential sampling nature when dealing with the integrated data. Thus, in the PS specification above, we included an extra item (PS = Two), which computes an alpha-parameter (PS) for each individual data source. Note that the latter only applies to the integrated model.
 
-``````R
-# When survey data is used, one can choose whether the alpha-parameter should be computed or not. 
-The default is set to "no", which does not include the alpha parameter in the model structure. 
-Switch to "single" if you want to compute the estimated value for the survey data. 
-Note that survey data are ALWAYS based on only one support area.
 
-if(INCLUDE == "survey"){
-  SUPPORT_AREA <- "One" 
-  ALPHA <- c("No","Single")[1] # Default is Multi alphas for commercial; this automatically implies in several support areas
-}
-``````
 
 Lastly, in **MODEL_CONFIG** you define a default model configuration for a desired response variable (age group, size group, cohort, Ntot,...). This only applies to cases where the user is interested in testing several models, with either different model configurations or response variables (or even both!). 
 The **MODEL_CONFIG** is later splitted into **MODEL_FORMULA**, which provides the model number that will be used (e.g., m2, see last section), and into the response-related information **SIZE**, **AGE** or **YEARCLASS**.
@@ -77,9 +62,9 @@ The **MODEL_CONFIG** is later splitted into **MODEL_FORMULA**, which provides th
 
 ``````R
 if(RESPONSE == "SizeGroup"){
-  MODEL_CONFIG <- "m2_S5" #Default model and SizeGroup 5
-} else if(RESPONSE == "AgeGroup"){
-  MODEL_CONFIG <- "m2_A3" #Default model and AgeGroup 3
+  MODEL_CONFIG <- "m1_S5" #Default model and SizeGroup 5
+}else if(RESPONSE == "AgeGroup"){
+  MODEL_CONFIG <- "m1_A3" #Default model and AgeGroup 3
 } else if(RESPONSE == "Cohort")
   MODEL_CONFIG <- "m1_2005" #Default model when applied on cohort-basis (2005 cohort) 
 
@@ -93,15 +78,6 @@ if(RESPONSE == "SizeGroup"){
   AGE <- MODEL_CONFIG[2]
 } else if(RESPONSE == "Cohort")
   YEARCLASS <- MODEL_CONFIG[2]
-
-
-# For scripting (Useful when running on a HPC)
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-input <- parse(text=Sys.getenv("SCRIPT_INPUT"))
-print(input)
-eval(input)
-stopifnot(INCLUDE %in% c("commercial", "survey", "both"))
-
 ``````
 
 
