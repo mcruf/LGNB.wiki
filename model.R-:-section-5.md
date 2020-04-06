@@ -77,34 +77,34 @@ The returned data frame (tmp2) will be much larger as the original one, as now e
 
 ````
 > head(tmp2,10)
-     haulid   gf rowID
-1   c*_7673 2013     1
-2   c*_7644 1962     2
-3   c*_7644 1962     2
-4   c*_7644 1962     2
-5   c*_7644 1962     2
-6   c*_7644 1963     2
-7   c*_7644 1963     2
-8  c*_12368 1104     3
-9  c*_12368 1104     3
-10 c*_12368 1104     3
+  haulid gf rowID
+1   c*_31 34     1
+2   c*_31 34     1
+3   c*_32 34     2
+4   c*_32 34     2
+5   c*_32 34     2
+6   c*_32 34     2
+7   c*_32 34     2
+8   c*_32 34     2
+9   c*_32 34     2
+10  c*_33 40     3
 ````
-If you look for the haul ID *c*_7644* (which corresponds to the second row index), for example, you will see that along it's path, six points were interpolated of which 4 were associated to the grid ID 1962 and two to 1963. You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
+If you look for the haul ID *c*_32* (which corresponds to the second row index), for example, you will see that along it's path, seven points were interpolated of which all were associated to the grid ID 34. You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
 
 ````
 > inter_pts[[2]]
           lon      lat
-[1,] 14.85797 55.31636
-[2,] 14.87265 55.31542
-[3,] 14.88732 55.31448
-[4,] 14.90199 55.31354
-[5,] 14.91666 55.31259
-[6,] 14.93133 55.31165
-
+[1,] 10.15784 54.97065
+[2,] 10.14911 54.96359
+[3,] 10.14037 54.95652
+[4,] 10.13164 54.94945
+[5,] 10.12291 54.94239
+[6,] 10.11419 54.93532
+[7,] 10.10547 54.92825
 
 
 > nbpts[2]
-[1] 6
+[1] 7
 
 ````
 ***
