@@ -8,7 +8,7 @@ Hence, to keep track of all the processes in a logical and concise manner, the s
 * **Binding data files (section 3)**
 * **Grid building (section 4)**
 * **Discretize commercial hauls (section 5)**
-* **Defining the support areas (section 6)**
+* **Defining the preferential sampling, if present (section 6)**
 * **TMB processing (section 7)**
 * **Fitting the LGNB model (section 8)** 
 
