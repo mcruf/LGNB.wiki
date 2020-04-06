@@ -67,18 +67,14 @@ data <- list(
   Xpredict = matrix(0,0,0),
   Apredict = factor(numeric(0)),
   SupportAreaMatrix = SupportAreaMatrix,
-  SupportAreaGroup = if(SUPPORT_AREA == "Several"){
-    as.factor(datatot$split_area2)
-  } else if(SUPPORT_AREA == "One"){
-    as.factor(datatot$split_area)
-  },
+  SupportAreaGroup = as.factor(datatot$split_area),
   Data=datatot$Data,
   h = mean(summary(as.polygons(gr))$side.length) #To be used later to plot the spatial decorrelation as a function of distance
 )
 ``` 
 
 ***
-**Note that here we include a *SupportAreaGroup*, which tells the LGNB model how many support areas will be used for the modelling.**
+**Note that here we include a *SupportAreaGroup*, which tells the LGNB model how many support areas will be used for the modelling (either one, when PF="One", or two when PF="Two").**
 ***
 
 We now need to link the parameters defined in the LGNB C++ file to R, in order to optimize and minimize the objective function (i.e., the mathematical function that describes the LGNB model).
@@ -86,20 +82,20 @@ We now need to link the parameters defined in the LGNB C++ file to R, in order t
 Linking the parameters involves defining their initial values, which in most of the cases is based upon prior knowledge. For example, as a *priori* we do not expect any preferential sampling, we can set the initial values for the alpha-parameter to zero. Similarly, for the temporal correlation parameter we can set its initial value to 2, as previous modelling experiences have estimated values close to 2. See:
 
 ```R
-  parameters <- list(
+   parameters <- list(
     eta_density = matrix(0,nrow(Q0),length(time_levels)),
     eta_nugget = numeric(0),
     logdelta = -4,       # Check values
-    logscale = 0,        # Check values
+    logscale = 0,         # Check values
     logsd_nugget = 0,    # Check values
     time_corr = 2,       # Check values
     beta = rep(0, ncol(data$X)),
-    logphi = rep(0, length(data$response)>0 ),
+    logphi = rep(0, nlevels(data$Data) ),
     alpha = rep(0, nlevels(data$SupportAreaGroup))
   )
 ```
 
-You should not need to change the values defined herein; nevertheless, it could happen that for your specific case study the model could not converge (or leads to non-realistic parameter estimates). This, in turn, could indicate (but not necessarily!) that the initial parameter values are not suited for your case study, and therefore you would need to change their initial values and see how sensitive the model results are to those changes.
+Theoretically, there is no need to change the values defined herein. Nevertheless, it could happen that for your specific case study the model does not converge (or leads to non-realistic parameter estimates). This, in turn, could indicate (but not necessarily!) that the initial parameter values are not suited for your case study, and therefore you would need to change their initial values and see how sensitive the model results are to those changes.
 
 This parameter-linkage is done from within the *fit_model* function, that was specifically developed for the LGNB model.
 Besides specifying the parameter's initial values, it also creates the model object (through the MakeADFun function) and it's respective minimization (through the nlminb function). 
@@ -110,7 +106,7 @@ This is how the *fit_model* function looks like:
 # 7.3.2) Optimize and minimize the objective function
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
+fit_model <- function(data, model_struct=NULL, with_static_field=FALSE, profile=TRUE) {
   time_levels <- levels(data$time) # There must be at least one time levels; They MUST match between the two data types!
   grid_nlevels <- nlevels(data$gf)
   data$doPredict <- 0
@@ -170,23 +166,25 @@ fit_model <- function(data, model_struct=NULL, with_static_field=FALSE) {
   map <- list()
   if(TRUE) map$logsd_nugget <- factor(NA)
   
-  if(ALPHA == "No" & INCLUDE == "both"){
+  if(PS == "No" & DATA == "both"){
     map$alpha <- factor(rep(NA,nlevels(data$SupportAreaGroup)))
-  } else if(ALPHA == "No" & INCLUDE == "commercial") {
+  } else if(PS == "No" & DATA == "commercial") {
     map$alpha <- factor(rep(NA,nlevels(data$SupportAreaGroup)))
-  } else if(ALPHA == "No" & INCLUDE == "survey"){
+  } else if(PS == "No" & DATA == "survey"){
     map$alpha <- factor(rep(NA,nlevels(data$SupportAreaGroup)))
-  } else if(ALPHA == "Single I"){
-    # map$alpha = factor(map$alpha)
-  } else if(ALPHA == "Single II"){
-    map$alpha <- factor(levels(data$SupportAreaGroup) != "survey") 
-    map$alpha = factor(map$alpha)
-  } else if(ALPHA == "Multi"){
+  } else if(PS == "One"){
+    lev <- levels(data$SupportAreaGroup)
+    lev[lev=="survey"] <- NA
+    map$alpha <- factor(lev)
+  } else if(PS == "Two"){
+    lev <- levels(data$SupportAreaGroup)
+    #lev[lev=="survey"] <- NA
+    map$alpha <- factor(lev)
     # map$alpha = factor(map$alpha)
   } 
   
   
-  if(length(parameters$beta)>0 || length(parameters$beta)>0) {
+  if(profile && (length(parameters$beta)>0 || length(parameters$beta)>0) ) {
     profile <- c("beta")
   } else {
     profile <- NULL
