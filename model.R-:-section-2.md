@@ -53,6 +53,9 @@ commercial[,c("Month","Year","Quarter","Area","metiers","Data","HAULID","VESSELI
 commercial$haulduration_hours <- 1 #Note: log(1)=0!
 
 
+# Create a fake "Age_0" column - for consistency when applying the model on a cohort-basis
+commercial$Age_0 <- NA
+
 
 # 2.2.2) Load scientific survey data (Fishery-indepdendent)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -60,8 +63,19 @@ survey <- readRDS("C:/Users/mruf/Documents/LGNB/Data/survey.rds")
 survey$stock <- ifelse(survey$Area=="21","KAT","WBS") #Setting stock based on ICES area (KAT=21, WBS=22-24)
 
 
-# Subset data for a particular time frame
-survey <- filter(survey, stock == STOCK)
+# Subset data for a particular stock
+survey <- if(RESPONSE == "Cohort"){
+                    t <- as.numeric(as.character(survey$Year))
+                 tmax <- max(t)
+   
+            yearclass <- as.numeric(as.character(YEARCLASS))
+              tperiod <- as.factor(c(yearclass:tmax))
+  
+              subset(survey, stock == STOCK & Year %in% tperiod) #Setting stock based on ICES area (KAT=21, WBS=22-24)
+          } else{
+              
+              subset(survey, stock == STOCK)
+          }
 
 
 # Drop unused factor levels
