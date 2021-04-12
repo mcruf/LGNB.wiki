@@ -7,7 +7,7 @@ An example is shown below, where blue and yellow colors relates to the commercia
 ***
 ![Trawled_distance](https://user-images.githubusercontent.com/31245558/63944362-ab908080-ca71-11e9-8fee-fc47cf358831.png)
 ***
-Such a difference should be considered in the modelling procedure, as we do not actually know where the bulk of the catch occurred when dealing with commercial hauls. To do so, we need to discretize the haul along the grid that was created in the previous section and associate it to the respective grid ID.
+Such difference should be naturally considered during the modelling process, as we do not actually know where the bulk of the catch occurred when dealing with commercial hauls. To do so, we need to discretize the haul along the grid that was created in the previous section and associate it to the respective grid ID.
 
 
 To do so, we first start by setting up a data frame that contains the information from the haul ID and it's start and end position. Then, we separately define two matrices, each informing the start and end positions of the haul, respectively.
@@ -36,12 +36,12 @@ mEnd <- matrix(c(dat$end_long,dat$end_lat), ncol=2)
 
 # 5.3) Interpolate points at regular distance (default is 1km)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-nbpts <- floor(distance(dat$start_long,dat$start_lat, dat$end_long, dat$end_lat) / 1) # one point every 1 km ~ reasonable for a 5x5 km grid
+nbpts <- floor(distance(dat$start_long,dat$start_lat, dat$end_long, dat$end_lat) / 1) # one point every 1 km
 inter_pts <- gcIntermediate(mStart,mEnd, n=nbpts, addStartEnd=FALSE) 
 ````
 
 The *nbpts* essentially calculates the trawled distance for each individual haul and, given the desired interpolation distance (hereby set to 1km), the function returns how many points can be interpolated in each haul.
-The choice on the interpolation distance is very much dependent on your case study, but here, given a 5x5 km spatial grid, we deemed that an interpolation every 1 km would be fine enough.
+The choice on the interpolation distance is very much dependent on your case study, but here, given a 15x15 km spatial grid, we deemed that an interpolation every 1 km would be fine enough.
 
 **Note: the script calls the *distance* function, which is provided from within the *utilities.R* script**
 
