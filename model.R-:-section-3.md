@@ -219,6 +219,6 @@ if(TIME=="YearMonth"){
 
 ````
 
-**OBS.: If you defined another time resolution other than the standard ones provided in the script, remember to adjust the the above lines accordingly.** 
+**OBS.: If you defined a time resolution other than the standard ones provided in the script, remember to adjust the the above lines accordingly.** 
 ***
 So, let's move on to **[Section 4](https://github.com/mcr89/LGNB/wiki/model.R-:-section-4)**.
