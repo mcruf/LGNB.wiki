@@ -76,35 +76,60 @@ tmp2 <- tmp2[c("haulid","gf","rowID")]
 The returned data frame (tmp2) will be much larger as the original one, as now each row reflects the amount of interpolated points for each haul with their associated grid ID. See:
 
 ````
-> head(tmp2,10)
-  haulid gf rowID
-1   c*_31 34     1
-2   c*_31 34     1
-3   c*_32 34     2
-4   c*_32 34     2
-5   c*_32 34     2
-6   c*_32 34     2
-7   c*_32 34     2
-8   c*_32 34     2
-9   c*_32 34     2
-10  c*_33 40     3
+> head(tmp2,30)
+   haulid  gf rowID
+1    c*_1 198     1
+2    c*_1 198     1
+3    c*_1 198     1
+4    c*_1 198     1
+5    c*_1 198     1
+6    c*_1 198     1
+7    c*_1 198     1
+8    c*_1 198     1
+9    c*_1 198     1
+10   c*_1 198     1
+11   c*_1 198     1
+12   c*_1 182     1
+13   c*_1 182     1
+14   c*_1 183     1
+15   c*_4 247     2
+16   c*_4 247     2
+17   c*_4 232     2
+18   c*_4 232     2
+19   c*_4 232     2
+20   c*_4 232     2
+21   c*_4 232     2
+22   c*_4 232     2
+23   c*_4 232     2
+24   c*_4 232     2
+25   c*_4 232     2
+26   c*_4 232     2
+27   c*_4 232     2
+28   c*_5 186     3
+29   c*_5 186     3
+30   c*_5 186     3
 ````
-If you look for the haul ID *c*_32* (which corresponds to the second row index), for example, you will see that along it's path, seven points were interpolated of which all were associated to the grid ID 34. You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
+If you look for the haul ID *c*_4* (which corresponds to the second row index), for example, you will see that along it's path, thirteen points were interpolated which are associated to the grid ID 247 and 232 (gf column). You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
 
 ````
-> inter_pts[[2]]
-          lon      lat
-[1,] 10.15784 54.97065
-[2,] 10.14911 54.96359
-[3,] 10.14037 54.95652
-[4,] 10.13164 54.94945
-[5,] 10.12291 54.94239
-[6,] 10.11419 54.93532
-[7,] 10.10547 54.92825
+         lon      lat
+ [1,] 10.73863 55.61757
+ [2,] 10.75220 55.61340
+ [3,] 10.76577 55.60923
+ [4,] 10.77934 55.60506
+ [5,] 10.79290 55.60089
+ [6,] 10.80646 55.59672
+ [7,] 10.82002 55.59254
+ [8,] 10.83358 55.58837
+ [9,] 10.84713 55.58419
+[10,] 10.86068 55.58001
+[11,] 10.87423 55.57583
+[12,] 10.88777 55.57165
+[13,] 10.90131 55.56747
 
 
 > nbpts[2]
-[1] 7
+[1] 13
 
 ````
 ***
