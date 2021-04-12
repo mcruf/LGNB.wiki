@@ -204,11 +204,21 @@ This is **VERY important** for the AR-1 process, and omission of this step will 
 # 3.4) Create equally time spaced intervals - VERY important for the AR1 process
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 datatot$Year <- as.numeric(as.character(datatot$Year))
-timeLevels <- as.vector(t(outer(min(datatot$Year):max(datatot$Year), 1:4, paste)))
-datatot$YearQuarter <- factor(paste(datatot$Year, datatot$Quarter), levels=timeLevels)
+
+
+if(TIME=="YearMonth"){
+  
+  timeLevels <- as.vector(t(outer(min(datatot$Year):max(datatot$Year), 1:12, paste)))
+  datatot$YearMonth <- factor(paste(datatot$Year, datatot$Month), levels=timeLevels)
+  
+} else if(TIME=="YearQuarter"){
+  timeLevels <- as.vector(t(outer(min(datatot$Year):max(datatot$Year), 1:4, paste)))
+  datatot$YearQuarter <- factor(paste(datatot$Year, datatot$Quarter), levels=timeLevels)
+  
+} 
 
 ````
 
-**OBS.: If you want to apply your model on a time resolution other than Year-Quarter (as here), you will need to adjust the script accordingly (as for example the above shown lines).** 
+**OBS.: If you defined another time resolution other than the standard ones provided in the script, remember to adjust the the above lines accordingly.** 
 ***
 So, let's move on to **[Section 4](https://github.com/mcr89/LGNB/wiki/model.R-:-section-4)**.
