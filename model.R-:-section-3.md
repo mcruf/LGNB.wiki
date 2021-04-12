@@ -121,7 +121,7 @@ if(RESPONSE == "Cohort" & DATA =="both"){
   datatot <- size_com
 
 ````
-As you can see here, the binding of both datasets depends on your response variable and whether you are interested in running the model separately for each data type, or jointly. Note that the *mybind* helper function uses as input your standardized data frames created in 3.1-3.3.
+As you can see here, the binding of both datasets depends on your response variable and whether you are interested in running the model separately for each data type, or jointly. Note that the *mybind* helper function uses as input your standardized data frames created in 3.1.1-3.1.3.
 
 Having merged the data frames, the response variable for either SizeGroup or AgeGroup needs to be defined.
 To do so, the default age or size group specified in [Section 1](https://github.com/mcr89/ComSur_model/wiki/model.R-:-section-1) will be used. Remember that your response variable is automatically defined when applying the model on a cohort-level (see section 3.1.1).
