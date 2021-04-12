@@ -8,6 +8,8 @@ The LGNB model is a flexible framework that allows the user to define a set of d
 
 * **Sampling nature (randomized (e.g., survey) or targeted (preferential sampling of e.g, commercial data))**
 
+* **Temporal resolution to which the model will be ran**
+
 
 The script therefore starts by defining these inputs and which will be used later as a default version when running the model. This step is rather a matter of taste as some users prefer to specify those inputs directly along the code.
 However, this section is highly recommended if you are going to run several models at the same time and/or run them on a HPC.  
@@ -54,6 +56,10 @@ Here it is indicated whether the preferential sampling behaviour (PS) should be 
 
 We normally assume that the survey data does not suffer from a preferential sampling. Thus, when indication only "One" PS in the list above, it will not compute the PS if the survey data is considered. However, it might be of interest to attest its non preferential sampling nature when dealing with the integrated data. Thus, in the PS specification above, we included an extra item (PS = Two), which computes an alpha-parameter (PS) for each individual data source. Note that the latter only applies to the integrated model.
 
+Now let's choose the temporal resolution to which the model will be applied. One can choose between a monthly (YearMonth), quarterly (YearQuarter) or yearly (Year) resolution. If the user desires a coarser or even finer resolution, include here an extra argument in the vector below and update the script wherever necessary.
+````R
+TIME <- c("YearMonth","YearQuarter","Year")[1] #Define the temporal resolution; default is set on a monthly basis.
+````
 
 
 Lastly, in **MODEL_CONFIG** you define a default model configuration for a desired response variable (age group, size group, cohort, Ntot,...). This only applies to cases where the user is interested in testing several models, with either different model configurations or response variables (or even both!). 
