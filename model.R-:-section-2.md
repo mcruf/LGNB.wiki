@@ -32,7 +32,17 @@ comFULL$stock <- ifelse(comFULL$Area=="21","KAT","WBS")
 
 
 # Subset data for a particular stock
-commercial <- subset(comFULL, stock == STOCK) #Setting stock based on ICES area (KAT=21, WBS=22-24)
+commercial <- if(RESPONSE == "Cohort"){ #Subsetting when response is on a cohort level also subsets the data automatically for the time-period related to the yearclass being analyzed
+                  t <- as.numeric(as.character(comFULL$Year))
+                  tmax <- as.factor(max(t))
+                  
+                  yearclass <- as.numeric(as.character(YEARCLASS))
+                  tperiod <- as.factor(c(yearclass:as.numeric(as.character(tmax))))
+                
+                  subset(comFULL, stock == STOCK & Year %in% tperiod) #Setting stock based on ICES area (KAT=21, WBS=22-24)
+            } else{
+                  subset(comFULL, stock == STOCK)
+                  }
 
 
 # Drop unused factor levels
