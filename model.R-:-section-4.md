@@ -43,7 +43,7 @@ From the temporary data frame, it then follows:
 
 # 4.2) Building the grid
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-grid <- gridConstruct2(df,km=10,scale=1.2)
+grid <- gridConstruct2(df,km=30,scale=1.2)
 gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 # plot(gr)
 
@@ -55,7 +55,7 @@ To build the grid you could directly call the *gridConstruct* function from the 
 Nevertheless, in the example above the function was adapted (*gridConstruct2*) in order to include a more detailed
 shapefile of the study area, and thus refine even more the grid. 
 
-It is therefore up to you which function to chose; Note, however, that if you use the the adapted gridConstruct function from above, you will need to update the function in the -*[utilities.R](https://github.com/mcr89/LGNB/tree/master/R)* script to accommodate your own shapefile.  
+It is therefore up to you which function to chose; Note, however, that if you use the the adapted gridConstruct function from above, you will need to update the function in the -*[utilities.R](https://github.com/mcr89/LGNB/tree/master/R)* script to accommodate your own shapefile for your study area.  
 
 ***
 For more details on the gridConstruct's function arguments, refer to https://github.com/kaskr/gridConstruct/blob/master/gridConstruct/R/grid.R  
