@@ -5,8 +5,9 @@ If a preferential sampling behaviour should be accounted for in either commercia
 The easiest (and quickest!) way to define the support area, is by a visual inspection of the haul positions on a map. In our example below, for example, one can see that the haul positions of the aggregated time series are located more or less consistently throughout the entire Western Baltic Sea. 
 
 ***
-
-![SamplingStations_new](https://user-images.githubusercontent.com/31245558/78542827-09e7c380-77f8-11ea-951f-564b7ade9bea.png)
+<p align="center">
+<img width="500" src="https://user-images.githubusercontent.com/31245558/78542827-09e7c380-77f8-11ea-951f-564b7ade9bea.png">
+</p>
 
 ***
 The above visual inspection tells you that most of the Western Baltic Sea can be assigned as the so-called *support area*.
@@ -47,17 +48,27 @@ SupportAreaMatrix    <- table(tmpOne$gf, tmpOne$split)
 We now have created a *SupportAreaMatrix*, which tells you the grid ID that had a haul associated to it (>0) and those who did not (0) - this is done separately for the commercial ans survey data, see:
 
 ```R
-> head(SupportAreaMatrix)
-   
-    commercial survey
-  1          0      0
-  2          0      0
-  3          0     11
-  4          2     13
-  5          0      0
-  6          0     10
+> SupportAreaMatrix[70:85,]
+    
+     commercial survey
+  70          0      0
+  71          0      0
+  72          0      0
+  73          0      0
+  74          0     15
+  75          4      8
+  76         44     28
+  77         39      2
+  78         11      9
+  79         13     15
+  80          0      0
+  81          0      0
+  82          0      0
+  83         18     19
+  84          0      9
+  85          1     13
 
-#This tells you, for example, that your grid ID 3 had no commercial hauls associated to it, whereas the survey data had 11 hauls associated to it. Note that even if no PF is accounted for in the survey data, this column will still appear in your script. 
+#This tells you, for example, that your grid ID 74 had no commercial hauls associated to it, whereas the survey data had 15 hauls associated to it. Note that even if no PF is accounted for in the survey data, this column will still appear in your script. 
 ```
 
 
@@ -80,7 +91,7 @@ One possible way to sidestep this limitation is by creating a buffer zone around
 
 
 ***
-**VERY IMPORTANT** - the haul ID from the *tmp2* object (created in the previous [section](https://github.com/mcr89/LGNB/wiki/model.R-:-section-5) needs to match to the exact same row ID from your *datatot* data frame. By dealing with so many temporary data frames, the corresponded row ID can easily be mixed up which, in turn, can change completely the spatial indexation of your haul. Consequently, this will lead to very unrealistic parameter estimates and spatial predictions.
+**VERY IMPORTANT** - the haul ID from the *tmp2* object (created in the previous [section](https://github.com/mcr89/LGNB/wiki/model.R-:-section-5) needs to match to the exact same row ID from your *datatot* data frame. By dealing with so many temporary data frames, the corresponding row ID can easily be mixed up which, in turn, can change completely the spatial indexation of your haul. Consequently, this will lead to very unrealistic parameter estimates and spatial predictions.
 
 To avoid such a mistake, the following line needs to be run as a security measure:
 
@@ -93,7 +104,7 @@ stopifnot(all(is.finite(rowid)))
 rowid <- factor(rowid)
 ```
 
-**The *rowid* object will be later used in the [TMB data section](https://github.com/mcr89/LGNB/wiki/model.R:-section-7), as this security measure was applied all the way to the C++ file; believe it or not, but this can spare you a couple of days working hard in chasing for any potential error in your code lines. 
+**The *rowid* object will be later used in the [TMB data section](https://github.com/mcr89/LGNB/wiki/model.R:-section-7), as this security measure was applied all the way to the C++ file; believe it or not, but this can spare you a couple of hard working days to chase for any potential error in your code lines. 
 ***
 
 We are now ready to define the TMB data - let's move to the **[next section](https://github.com/mcr89/LGNB/wiki/model.R:-section-7)**
