@@ -59,18 +59,18 @@ Here is how you can do this:
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 data <- list(
   time = if(TIME=="Year") {datatot$Year[rowid]} #Yearly resolution
-         else if(TIME=="YearQuarter") {datatot$YearQuarter[rowid]} #Quarterly resolution
-         else if(TIME=="YearMonth"){datatot$YearMonth[rowid]}, #Monthly resolution
-  gf = tmp2$gf,              
-  rowid = rowid,
-  response = datatot$Response,
-  Q0 = Q0,
-  I = I,
-  Xpredict = matrix(0,0,0),
+  else if(TIME=="YearQuarter") {datatot$YearQuarter[rowid]} #Quarterly resolution
+  else if(TIME=="YearMonth"){datatot$YearMonth[rowid]}, #Monthly resolution
+  gf = tmp2$gf, #Grid ID              
+  rowid = rowid, #Row ID of df
+  response = datatot$Response, #Response variable
+  Q0 = Q0, #Precision matrix - for spatial corr.
+  I = I, #Identiy matrix - for spatial corr.
+  Xpredict = matrix(0,0,0),  #Matrix for projection of predictions
   Apredict = factor(numeric(0)),
-  SupportAreaMatrix = SupportAreaMatrix,
-  SupportAreaGroup = as.factor(datatot$split_area),
-  Data=datatot$Data,
+  SupportAreaMatrix = SupportAreaMatrix, #For preferential sampling
+  SupportAreaGroup = as.factor(datatot$split_area), #For preferential sampling
+  Data=datatot$Data, #Data-specific indicator (sur/com)
   h = mean(summary(as.polygons(gr))$side.length) #To be used later to plot the spatial decorrelation as a function of distance
 )
 
