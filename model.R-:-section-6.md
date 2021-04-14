@@ -53,22 +53,21 @@ We now have created a *SupportAreaMatrix*, which tells you the grid ID that had 
      commercial survey
   70          0      0
   71          0      0
-  72          0      0
-  73          0      0
-  74          0     15
-  75          4      8
-  76         44     28
-  77         39      2
-  78         11      9
-  79         13     15
-  80          0      0
-  81          0      0
-  82          0      0
-  83         18     19
-  84          0      9
-  85          1     13
-
-#This tells you, for example, that your grid ID 74 had no commercial hauls associated to it, whereas the survey data had 15 hauls associated to it. Note that even if no PF is accounted for in the survey data, this column will still appear in your script. 
+  72         80     18
+  73          8      0
+  74          1      0
+  75          0      0
+  76          0      0
+  77          0      0
+  78          5      0
+  79         32     27
+  80         35     15
+  81          7     44
+  82          0     33
+  83          0     20
+  84         16     27
+  85          0      1
+#This tells you, for example, that your grid ID 83 had no commercial hauls associated to it, whereas the survey data had 20hauls associated to it. Note that even if no PF is accounted for in the survey data, this column will still appear in your script. 
 ```
 
 
