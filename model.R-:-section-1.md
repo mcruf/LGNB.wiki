@@ -58,7 +58,7 @@ We normally assume that the survey data does not suffer from a preferential samp
 
 Now let's choose the temporal resolution to which the model will be applied. One can choose between a monthly (YearMonth), quarterly (YearQuarter) or yearly (Year) resolution. If the user desires a coarser or even finer resolution, include here an extra argument in the vector below and update the script wherever necessary.
 ````R
-TIME <- c("YearMonth","YearQuarter","Year")[1] #Define the temporal resolution; default is set on a monthly basis.
+TIME <- c("YearMonth","YearQuarter","Year")[2] #Define the temporal resolution; default is set on a quarterly basis.
 ````
 
 
