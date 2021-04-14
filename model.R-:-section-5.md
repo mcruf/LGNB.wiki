@@ -78,41 +78,43 @@ The returned data frame (tmp2) will be much larger as the original one, as now e
 ````
 > head(tmp2,30)
    haulid  gf rowID
-1    c*_1 198     1
-2    c*_1 198     1
-3    c*_1 198     1
-4    c*_1 198     1
-5    c*_1 198     1
-6    c*_1 198     1
-7    c*_1 198     1
-8    c*_1 198     1
-9    c*_1 198     1
-10   c*_1 198     1
-11   c*_1 198     1
-12   c*_1 182     1
-13   c*_1 182     1
-14   c*_1 183     1
-15   c*_4 247     2
-16   c*_4 247     2
-17   c*_4 232     2
-18   c*_4 232     2
-19   c*_4 232     2
-20   c*_4 232     2
-21   c*_4 232     2
-22   c*_4 232     2
-23   c*_4 232     2
-24   c*_4 232     2
-25   c*_4 232     2
-26   c*_4 232     2
-27   c*_4 232     2
-28   c*_5 186     3
-29   c*_5 186     3
-30   c*_5 186     3
+1    c*_1 110     1
+2    c*_1 110     1
+3    c*_1 110     1
+4    c*_1 110     1
+5    c*_1 110     1
+6    c*_1 110     1
+7    c*_1 110     1
+8    c*_1 110     1
+9    c*_1 110     1
+10   c*_1 110     1
+11   c*_1 110     1
+12   c*_1 110     1
+13   c*_1 110     1
+14   c*_1 110     1
+15   c*_4 134     2
+16   c*_4 134     2
+17   c*_4 134     2
+18   c*_4 134     2
+19   c*_4 134     2
+20   c*_4 134     2
+21   c*_4 134     2
+22   c*_4 134     2
+23   c*_4 134     2
+24   c*_4 134     2
+25   c*_4 134     2
+26   c*_4 135     2
+27   c*_4 135     2
+28   c*_5 112     3
+29   c*_5 112     3
+30   c*_5 112     3
 ````
-If you look for the haul ID *c*_4* (which corresponds to the second row index), for example, you will see that along it's path, thirteen points were interpolated which are associated to the grid ID 247 and 232 (gf column). You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
+If you look for the haul ID *c*_4* (which corresponds to the second row index; see datatot[2,]), for example, you will see that along it's path, thirteen points were interpolated which are associated to the grid ID 134 and 135 (gf column). You can cross-check this by looking into the second object within the inter_pts list, and ultimately to the nbpts, see:
 
 ````
-         lon      lat
+> inter_pts[2]
+[[1]]
+           lon      lat
  [1,] 10.73863 55.61757
  [2,] 10.75220 55.61340
  [3,] 10.76577 55.60923
