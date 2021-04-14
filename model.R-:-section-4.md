@@ -43,7 +43,7 @@ From the temporary data frame, it then follows:
 
 # 4.2) Building the grid
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-grid <- gridConstruct2(df,km=30,scale=1.2)
+grid <- gridConstruct2(df,km=20,scale=1.2)
 gr <- gridFilter2(grid,df,icesSquare = T,connected=T)
 # plot(gr)
 
