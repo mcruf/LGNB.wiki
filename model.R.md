@@ -13,7 +13,7 @@ Hence, to keep track of all the processes in a logical and concise manner, the s
 * **Fitting the LGNB model (section 8)** 
 
 
-The following tutorial is built upon the sources that were used on the paper *[Bridging the gap between commercial fisheries and scientific survey data to model the spatio-temporal dynamics of harvested marine species](https://www.google.com)*. Yet, due to sensitivity information contained in the commercial fisheries data, only a random subset of the original data (5%) were disposed for the tutorial, with sensitive information omitted and information on catch re-arranged.
+The following tutorial is built upon the sources that were used on the paper *[Bridging the gap between commercial fisheries and scientific survey data to model the spatio-temporal dynamics of harvested marine species](https://www.google.com)*. Yet, due to sensitivity information contained in the commercial fisheries data, only a random subset of the original data (5%) were disposed for the tutorial, with sensitive information removed and information on catch re-arranged. This mimicks, to some extent, the original data and can be used in the present tutorial.
 
 ***
 Note: this script assumes that your entry data are already cleaned; so conventional data cleaning & handling procedures were omitted from the present tutorial. 
