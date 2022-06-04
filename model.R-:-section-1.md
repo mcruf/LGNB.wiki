@@ -11,7 +11,7 @@ The LGNB model is a flexible framework that allows the user to define a set of d
 * **Temporal resolution to which the model will be ran**
 
 
-The script therefore starts by defining these inputs and which will be used later as a default version when running the model. This step is rather a matter of taste as some users prefer to specify those inputs directly along the code.
+The script therefore starts by defining these inputs, which will be used later as a default version when running the model. This step is rather a matter of taste as some users prefer to specify those inputs directly along the code.
 However, this section is highly recommended if you are going to run several models at the same time and/or run them on a HPC.  
 
 ***
@@ -46,7 +46,7 @@ Choose whether the model should be applied on a Cohort-basis (when Numbers-at-ag
 ``````R
 PS <- c("No","One","Two")[1] #Define how the sampling nature should be accounted for
 ``````
-Here it is indicated whether the preferential sampling behaviour (PS) should be accounted for. The default is that no PF
+Here it is indicated whether the preferential sampling behaviour (PS) should be accounted for. The default is set to ''no PF''.
 
 @ **PS = "No"** -> No preferential sampling is accounted for; hence, no alpha parameter is computed
 
@@ -88,7 +88,7 @@ if(RESPONSE == "SizeGroup"){
 
 
 
-> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you only have one stock, or if you are using only one data source, etc.) 
+> Seems like a lot of information for a start, but you can play a bit around those input values to see what happens. It is likely that some of those inputs will need to be adapted for your own case study (e.g., if you only have one stock, or if you are using only one data source, etc.). So please keep that in mind and tailor the script to your needs.
 
 
 Now let's go to [Section 2](https://github.com/mcr89/LGNB/wiki/model.R-:-section-2)
